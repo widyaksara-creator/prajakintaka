@@ -1,0 +1,1988 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRAJA-KINTAKA — Konverter Aksara Jawa Tata Naskah Dinas DIY</title>
+  <style>
+    :root {
+      --kraton-green: #1f5c3a;
+      --kraton-green-dark: #154329;
+      --kraton-gold: #d4b14b;
+      --kraton-maroon: #7e2334;
+      --ivory: #f7f5ee;
+      --card-bg: #ffffff;
+      --ink: #1f2923;
+      --muted: #5d6b62;
+      --border: #dfe2d8;
+      --gold-border: #e5c65c;
+      --output-bg: #fcf9e8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: var(--ivory);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      background: linear-gradient(90deg, var(--kraton-green-dark), var(--kraton-green));
+      color: #ffffff;
+      padding: 18px 24px;
+      border-bottom: 4px solid var(--kraton-gold);
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .topbar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .hero-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .emblem {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      border: 2px solid var(--kraton-gold);
+      background: rgba(255, 255, 255, 0.94);
+      padding: 4px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .emblem img,
+    .landing-emblem img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .title-line {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .title-line h1 {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: #f3e5ab;
+    }
+
+    .badge-pergub {
+      background: var(--kraton-maroon);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      display: inline-block;
+    }
+
+    .subtitle {
+      margin-top: 4px;
+      font-size: 0.88rem;
+      color: #e9f2ec;
+    }
+
+    main {
+      flex: 1;
+      padding: 24px 18px 42px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 6px 20px rgba(21, 67, 41, 0.06);
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 14px 22px;
+      background: #f2f6f3;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--kraton-green-dark);
+    }
+
+    .card-head-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .rule-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--kraton-green);
+      white-space: nowrap;
+    }
+
+    .card-body {
+      padding: 20px 22px 24px;
+    }
+
+    .label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #2f3b33;
+    }
+
+    .char-count {
+      font-weight: 500;
+      color: var(--muted);
+      font-size: 0.84rem;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 128px;
+      padding: 14px 16px;
+      border: 1.5px solid #cfd6cf;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--ink);
+      background: #ffffff;
+      resize: vertical;
+    }
+
+    textarea::placeholder {
+      color: #7c8780;
+    }
+
+    textarea:focus {
+      outline: none;
+      border-color: var(--kraton-green);
+      box-shadow: 0 0 0 3px rgba(31, 92, 58, 0.12);
+    }
+
+    .arrow-divider {
+      display: flex;
+      justify-content: center;
+      margin: 16px 0;
+    }
+
+    .arrow-circle {
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      display: grid;
+      place-items: center;
+      color: var(--muted);
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .output-card {
+      background: var(--output-bg);
+      border: 1.5px solid var(--gold-border);
+      border-radius: 16px;
+      padding: 20px 22px;
+    }
+
+    .output-badge {
+      display: inline-block;
+      background: #ead483;
+      color: var(--kraton-green-dark);
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 5px 12px;
+      border-radius: 8px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .output-box {
+      min-height: 112px;
+      font-family: "nyk Ngayogyan New", "nyk Ngayogyan New Italic", "Nyk_Ngayogyan", "Noto Sans Javanese", serif;
+      font-size: 2.1rem;
+      line-height: 1.9;
+      color: var(--kraton-green-dark);
+      word-break: break-word;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    button {
+      border: 1px solid var(--kraton-green);
+      background: var(--kraton-green);
+      color: #ffffff;
+      padding: 9px 15px;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    button:hover {
+      background: var(--kraton-green-dark);
+    }
+
+    button.btn-clear {
+      background: #ffffff;
+      color: var(--kraton-green-dark);
+      border: 1px solid #c5cdc6;
+    }
+
+    button.btn-clear:hover {
+      background: #f2f6f3;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      padding: 18px 20px 28px;
+      border-top: 1px solid var(--border);
+      background: #f2efe4;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--kraton-green-dark);
+      color: #f3e5ab;
+      border-left: 4px solid var(--kraton-gold);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
+      pointer-events: none;
+      z-index: 2000;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 600px) {
+      .topbar { padding: 16px; }
+      .title-line h1 { font-size: 1.2rem; }
+      .card-body, .output-card { padding: 16px; }
+      .output-box { font-size: 1.75rem; }
+    }
+
+    /* UTILITAS NAVIGASI VIEW */
+    .hidden-view {
+      display: none !important;
+    }
+
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1.5px solid rgba(212, 177, 75, 0.65);
+      color: #f3e5ab;
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nav-btn:hover {
+      background: rgba(212, 177, 75, 0.22);
+    }
+
+    .nav-btn.danger {
+      background: var(--kraton-maroon);
+      border-color: rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+    }
+
+    .nav-btn.danger:hover {
+      background: #611927;
+    }
+
+    /* LANDING PAGE */
+    .landing-screen {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 20px;
+      background:
+        radial-gradient(circle at top right, rgba(212, 177, 75, 0.18), transparent 45%),
+        radial-gradient(circle at bottom left, rgba(31, 92, 58, 0.16), transparent 50%),
+        var(--ivory);
+    }
+
+    .landing-card {
+      width: 100%;
+      max-width: 720px;
+      background: linear-gradient(145deg, var(--kraton-green-dark) 0%, var(--kraton-green) 100%);
+      color: #ffffff;
+      border: 2px solid var(--kraton-gold);
+      border-radius: 22px;
+      padding: 42px 34px;
+      text-align: center;
+      box-shadow: 0 20px 48px rgba(21, 67, 41, 0.22);
+    }
+
+    .landing-emblem {
+      width: 96px;
+      height: 96px;
+      margin: 0 auto 20px;
+      border-radius: 22px;
+      border: 2.5px solid var(--kraton-gold);
+      background: rgba(255, 255, 255, 0.95);
+      padding: 6px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
+    }
+
+    .landing-jawa {
+      font-family: "nyk Ngayogyan New", "Noto Sans Javanese", serif;
+      font-size: 1.9rem;
+      color: #f3e5ab;
+      margin-bottom: 6px;
+    }
+
+    .landing-title {
+      font-size: 2.1rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #f3e5ab;
+      margin-bottom: 10px;
+    }
+
+    .landing-desc {
+      max-width: 540px;
+      margin: 14px auto 30px;
+      font-size: 0.96rem;
+      line-height: 1.65;
+      color: #e9f2ec;
+    }
+
+    .landing-actions {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn-landing-primary {
+      background: var(--kraton-gold);
+      color: var(--kraton-green-dark);
+      border: 2px solid #f3e5ab;
+      padding: 13px 34px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+    }
+
+    .btn-landing-primary:hover {
+      background: #e5c65c;
+    }
+
+    .btn-landing-admin {
+      background: rgba(255, 255, 255, 0.1);
+      color: #f3e5ab;
+      border: 2px solid rgba(212, 177, 75, 0.75);
+      padding: 13px 28px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-landing-admin:hover {
+      background: rgba(212, 177, 75, 0.2);
+    }
+
+    /* MODAL PASSWORD ADMIN */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 38, 25, 0.62);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 1000;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 400px;
+      background: #ffffff;
+      border: 2px solid var(--kraton-gold);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+    }
+
+    .modal-box h2 {
+      font-size: 1.2rem;
+      color: var(--kraton-green-dark);
+      margin-bottom: 6px;
+    }
+
+    .modal-box p {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .modal-input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid #cfd6cf;
+      border-radius: 10px;
+      font-size: 0.96rem;
+      font-family: inherit;
+      margin-bottom: 10px;
+    }
+
+    .modal-input:focus {
+      outline: none;
+      border-color: var(--kraton-green);
+      box-shadow: 0 0 0 3px rgba(31, 92, 58, 0.14);
+    }
+
+    .modal-error {
+      min-height: 18px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--kraton-maroon);
+      margin-bottom: 10px;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* DASHBOARD ADMIN */
+    .admin-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--kraton-gold);
+      border-radius: 12px;
+      padding: 14px 16px;
+      box-shadow: 0 4px 12px rgba(21, 67, 41, 0.05);
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .stat-value {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--kraton-green-dark);
+      margin-top: 4px;
+    }
+
+    .admin-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 10px;
+      align-items: end;
+    }
+
+    .admin-field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--kraton-green-dark);
+      margin-bottom: 5px;
+    }
+
+    .admin-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #cfd6cf;
+      border-radius: 10px;
+      font-size: 0.94rem;
+      font-family: inherit;
+    }
+
+    .admin-input.jawa-input {
+      font-family: "nyk Ngayogyan New", "Noto Sans Javanese", serif;
+      font-size: 1.2rem;
+    }
+
+    .admin-input:focus {
+      outline: none;
+      border-color: var(--kraton-green);
+    }
+
+    .admin-table-wrap {
+      max-height: 430px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-top: 14px;
+    }
+
+    table.admin-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    .admin-table thead {
+      position: sticky;
+      top: 0;
+      background: #f2f6f3;
+      z-index: 1;
+    }
+
+    .admin-table th,
+    .admin-table td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    .admin-table th {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--kraton-green-dark);
+    }
+
+    .admin-table td.jawa-cell {
+      font-family: "nyk Ngayogyan New", "Noto Sans Javanese", serif;
+      font-size: 1.35rem;
+      color: var(--kraton-green-dark);
+    }
+
+    .row-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.76rem;
+      border-radius: 7px;
+    }
+
+    .btn-sm.delete {
+      background: var(--kraton-maroon);
+      border-color: var(--kraton-maroon);
+    }
+
+    .btn-sm.delete:hover {
+      background: #611927;
+    }
+
+    @media (max-width: 720px) {
+      .admin-form-grid {
+        grid-template-columns: 1fr;
+      }
+      .landing-card {
+        padding: 32px 22px;
+      }
+      .landing-title {
+        font-size: 1.65rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- HALAMAN 1: LANDING PAGE -->
+  <section id="landingView" class="landing-screen" aria-label="Beranda PRAJA-KINTAKA">
+    <div class="landing-card">
+      <div class="landing-emblem" aria-hidden="true">
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Coat_of_arms_of_Yogyakarta.svg/240px-Coat_of_arms_of_Yogyakarta.svg.png"
+          alt="Logo Pemda DIY"
+          onerror="this.onerror=null;this.src='https://placehold.co/96x96/154329/f3e5ab?text=DIY';"
+        />
+      </div>
+      <div class="landing-jawa">ꦥꦿꦗꦏꦶꦤ꧀ꦠꦏ</div>
+      <h1 class="landing-title">PRAJA-KINTAKA</h1>
+      <span class="badge-pergub">PERGUB DIY NO. 62/2024</span>
+      <p class="landing-desc">
+        Konverter Aksara Jawa Tata Naskah Dinas Pemerintah Daerah Istimewa Yogyakarta
+        dengan rujukan resmi Kabupaten/Kota, Kapanewon/Kemantren, dan Kalurahan/Kelurahan se-DIY.
+      </p>
+      <div class="landing-actions">
+        <button type="button" id="enterAppBtn" class="btn-landing-primary">Masuk</button>
+        <button type="button" id="openAdminBtn" class="btn-landing-admin">Admin</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- HALAMAN 2: APLIKASI KONVERTER -->
+  <div id="appView" class="hidden-view" style="display:flex;flex-direction:column;min-height:100vh;">
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <div class="hero-row">
+          <div class="emblem" aria-hidden="true">
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Coat_of_arms_of_Yogyakarta.svg/240px-Coat_of_arms_of_Yogyakarta.svg.png"
+              alt="Logo Pemda DIY"
+              onerror="this.onerror=null;this.src='https://placehold.co/52x52/154329/f3e5ab?text=DIY';"
+            />
+          </div>
+          <div>
+            <div class="title-line">
+              <h1>ꦥꦿꦗꦏꦶꦤ꧀ꦠꦏ (PRAJA-KINTAKA)</h1>
+              <span class="badge-pergub">PERGUB DIY NO. 62/2024</span>
+            </div>
+            <p class="subtitle">Kelola &amp; sunting kamus rujukan Aksara Jawa DIY (tersimpan otomatis online di Cloud Firestore).</p>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="backToLandingBtn" class="nav-btn">Beranda</button>
+          <button type="button" id="appToAdminBtn" class="nav-btn">Admin</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="wrap">
+        <section class="card" aria-label="Input Teks Latin">
+          <div class="card-head">
+            <span class="card-head-left">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M12 20h9" />
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+              </svg>
+              Alih Aksara Latin ke Aksara Jawa
+            </span>
+            <span class="rule-tag">Scriptio Continua • Non-Murda</span>
+          </div>
+          <div class="card-body">
+            <div class="label-row">
+              <label for="latinInput">Teks Latin (Nama Instansi / Kalurahan / Kapanewon)</label>
+              <span id="charCount" class="char-count">0 karakter</span>
+            </div>
+            <textarea
+              id="latinInput"
+              placeholder="Ketik nama perangkat daerah, jabatan, atau toponimi DIY..."
+            ></textarea>
+          </div>
+        </section>
+
+        <div class="arrow-divider" aria-hidden="true">
+          <div class="arrow-circle">↓</div>
+        </div>
+
+        <section class="output-card" aria-label="Hasil Aksara Jawa">
+          <div class="output-badge">HASIL AKSARA JAWA UNICODE • NYK NGAYOGYAN NEW</div>
+          <div id="jawaOutput" class="output-box" lang="jv" aria-live="polite"></div>
+          <div class="actions">
+            <button type="button" class="btn-clear" id="clearBtn">Bersihkan</button>
+            <button type="button" id="copyBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              Salin Aksara
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer>PRAJA-KINTAKA • Tata Naskah Dinas DIY • Seksi Bahasa dan Sastra Dinas Kebudayaan (Kundha Kabudayan) DIY</footer>
+  </div>
+
+  <!-- HALAMAN 3: DASHBOARD ADMIN -->
+  <div id="adminView" class="hidden-view" style="display:flex;flex-direction:column;min-height:100vh;">
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <div class="hero-row">
+          <div class="emblem" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f3e5ab" stroke-width="2">
+              <path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z" />
+              <path d="M9 12l2 2 4-4" />
+            </svg>
+          </div>
+          <div>
+            <div class="title-line">
+              <h1>Dashboard Admin</h1>
+              <span class="badge-pergub">PRAJA-KINTAKA</span>
+            </div>
+            <p class="subtitle">Kelola &amp; sunting kamus rujukan Aksara Jawa DIY (tersimpan otomatis di peramban).</p>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="adminToAppBtn" class="nav-btn">Buka Konverter</button>
+          <button type="button" id="logoutBtn" class="nav-btn danger">Logout</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="wrap">
+        <div class="admin-stats">
+          <div class="stat-card">
+            <div class="stat-label">Total Entri Toponimi</div>
+            <div id="statToponimi" class="stat-value">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Total Kata Khusus</div>
+            <div id="statKhusus" class="stat-value">0</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Total Suntingan Admin</div>
+            <div id="statCustom" class="stat-value">0</div>
+          </div>
+        </div>
+
+        <section class="card" style="margin-bottom:18px;">
+          <div class="card-head">
+            <span id="formModeTitle">Tambah / Sunting Entri Rujukan</span>
+            <span class="rule-tag">Kamus KHUSUS &amp; TOPONIMI</span>
+          </div>
+          <div class="card-body">
+            <form id="adminEntryForm" class="admin-form-grid">
+              <div class="admin-field">
+                <label for="adminLatinInput">Kata / Frasa Latin</label>
+                <input id="adminLatinInput" class="admin-input" type="text" placeholder="contoh: kalurahan sumberarum" required />
+              </div>
+              <div class="admin-field">
+                <label for="adminJawaInput">Aksara Jawa Unicode</label>
+                <input id="adminJawaInput" class="admin-input jawa-input" type="text" placeholder="contoh: ꦏꦭꦸꦫꦃꦲꦤ꧀ꦱꦸꦩ꧀ꦧꦼꦂꦲꦫꦸꦩ꧀" required />
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="submit" id="saveEntryBtn">Simpan</button>
+                <button type="button" id="cancelEditBtn" class="btn-clear hidden-view">Batal</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-head">
+            <span>Daftar Rujukan Aktif</span>
+            <span id="tableCountLabel" class="rule-tag">0 entri</span>
+          </div>
+          <div class="card-body">
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+              <input id="adminSearchInput" class="admin-input" type="search" placeholder="Cari kata Latin atau Aksara Jawa..." style="flex:1;min-width:220px;" />
+              <button type="button" id="resetAdminOverridesBtn" class="btn-clear">Reset Suntingan</button>
+            </div>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th style="width:38%;">Teks Latin</th>
+                    <th style="width:42%;">Aksara Jawa</th>
+                    <th style="width:20%;">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="adminTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer>PRAJA-KINTAKA • Panel Administrasi Kamus Rujukan DIY</footer>
+  </div>
+
+  <!-- MODAL LOGIN ADMIN -->
+  <div id="adminLoginModal" class="modal-backdrop hidden-view" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+    <div class="modal-box">
+      <h2 id="adminModalTitle">Masuk Admin</h2>
+      <p>Masukkan kata sandi administrator untuk mengakses dashboard sunting kamus.</p>
+      <form id="adminLoginForm">
+        <input id="adminPasswordInput" class="modal-input" type="password" placeholder="Kata sandi admin..." autocomplete="off" required />
+        <div id="adminLoginError" class="modal-error" role="alert"></div>
+        <div class="modal-actions">
+          <button type="button" id="closeAdminModalBtn" class="btn-clear">Batal</button>
+          <button type="submit">Masuk Dashboard</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- NOTIFIKASI TOAST -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getFirestore, doc, setDoc, deleteDoc, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyB8CcySpCiMr-W0dj_NhG5G5ca51dXIw-g",
+      authDomain: "praja-kintaka.firebaseapp.com",
+      projectId: "praja-kintaka",
+      storageBucket: "praja-kintaka.firebasestorage.app",
+      messagingSenderId: "829057101931",
+      appId: "1:829057101931:web:7c1351eb7f26f44096012e",
+      measurementId: "G-R2EBENQ235"
+    };
+
+    try {
+      const fbApp = initializeApp(firebaseConfig);
+      const db = getFirestore(fbApp);
+      const overridesCol = collection(db, "praja_kintaka_overrides");
+
+      window.PKCloud = {
+        async saveEntry(key, val) {
+          const docId = encodeURIComponent(key);
+          await setDoc(doc(db, "praja_kintaka_overrides", docId), { key, val, updatedAt: Date.now() });
+        },
+        async deleteEntry(key) {
+          const docId = encodeURIComponent(key);
+          await deleteDoc(doc(db, "praja_kintaka_overrides", docId));
+        },
+        subscribe(onUpdate) {
+          onSnapshot(
+            overridesCol,
+            (snapshot) => {
+              const cloudMap = {};
+              snapshot.forEach((docSnap) => {
+                const data = docSnap.data();
+                if (data && typeof data.key === "string") {
+                  cloudMap[data.key] = data.val;
+                }
+              });
+              onUpdate(cloudMap);
+            },
+            (err) => {
+              console.warn("Firestore listener error:", err);
+            }
+          );
+        }
+      };
+    } catch (e) {
+      console.warn("Gagal menginisialisasi Firebase:", e);
+    }
+  </script>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =========================================================================
+         1. KAMUS KATA KHUSUS & KAIDAH [o]
+         ========================================================================= */
+      const KHUSUS_REF = {
+        "daerah": "ꦣꦌꦫꦃ",
+        "istimewa": "ꦆꦱ꧀ꦠꦶꦩꦺꦮ",
+        "kaistimewan": "ꦏꦆꦱ꧀ꦠꦶꦩꦺꦮꦤ꧀",
+        "sekretariat daerah": "ꦱꦺꦏꦽꦠꦫꦶꦪꦠ꧀ꦝꦌꦫꦃ",
+        "kalurahan": "ꦏꦭꦸꦫꦃꦲꦤ꧀",
+        "kelurahan": "ꦏꦼꦭꦸꦫꦃꦲꦤ꧀",
+        "kemantren": "ꦏꦼꦩꦤ꧀ꦠꦿꦺꦤ꧀",
+        // Kaidah [o] suku kata terbuka (tanpa taling-tarung)
+        "sopo": "ꦱꦥ",
+        "loro": "ꦭꦫ",
+        "opo": "ꦲꦥ",
+        "rejo": "ꦉꦗ",
+        "margo": "ꦩꦂꦒ",
+        "wono": "ꦮꦤ",
+        "potorono": "ꦥꦠꦫꦤ",
+        "sentono": "ꦱꦼꦤ꧀ꦠꦤ",
+        "projo": "ꦥꦿꦗ",
+        // Kaidah [o] suku kata tertutup (dengan taling-tarung)
+        "cocog": "ꦕꦺꦴꦕꦺꦴꦒ꧀",
+        "lorong": "ꦭꦺꦴꦫꦺꦴꦁ",
+        "kapok": "ꦏꦥꦺꦴꦏ꧀",
+        "regol": "ꦫꦺꦒꦺꦴꦭ꧀",
+        "brojol": "ꦧꦿꦺꦴꦗꦺꦴꦭ꧀",
+        "jodog": "ꦗꦺꦴꦣꦺꦴꦒ꧀",
+        "gose": "ꦒꦺꦴꦱꦺ",
+        "godean": "ꦒꦺꦴꦢꦺꦪꦤ꧀",
+        // Pengecualian tetap taling-tarung
+        "sentolo": "ꦱꦼꦤ꧀ꦠꦺꦴꦭꦺꦴ",
+        // Istilah birokrasi
+        "dinas": "ꦣꦶꦤꦱ꧀",
+        "balai": "ꦧꦭꦻ",
+        "bidang": "ꦧꦶꦣꦁ",
+        "sub bagian": "ꦱꦸꦧ꧀\u200Cꦧꦒꦶꦪꦤ꧀",
+        "seksi": "ꦱꦺꦏ꧀ꦱꦶ",
+        "biro": "ꦧꦶꦫꦺꦴ",
+        "bagian": "ꦧꦒꦶꦪꦤ꧀",
+        "unit": "ꦈꦤꦶꦠ꧀",
+        // Singkatan & akronim
+        "rs": "꧈ꦌꦂ꧈ꦌꦱ꧀꧉",
+        "rsu": "꧈ꦌꦂ꧈ꦌꦱ꧀꧈ꦈ꧉",
+        "rsud": "꧈ꦌꦂ꧈ꦌꦱ꧀꧈ꦈ꧈ꦣꦺ꧉",
+        "rsup": "꧈ꦌꦂ꧈ꦌꦱ꧀꧈ꦈ꧈ꦥꦺ꧉",
+        "rst": "꧈ꦌꦂ꧈ꦌꦱ꧀꧈ꦠꦺ꧉",
+        "rsp": "꧈ꦌꦂ꧈ꦌꦱ꧀꧈ꦥꦺ꧉",
+        "polsek": "꧈ꦥꦺꦴꦭ꧀ꦱꦺꦏ꧀꧉",
+        "polres": "꧈ꦥꦺꦴꦭ꧀ꦫꦺꦱ꧀꧉",
+        "polresta": "꧈ꦥꦺꦴꦭ꧀ꦫꦺꦱ꧀ꦠ꧉",
+        "poltabes": "꧈ꦥꦺꦴꦭ꧀ꦠꦧꦼꦱ꧀꧉",
+        "polda": "꧈ꦥꦺꦴꦭ꧀ꦝ꧉",
+        "koramil": "꧈ꦏꦺꦴꦫꦩꦶꦭ꧀꧉",
+        "korem": "꧈ꦏꦺꦴꦫꦺꦩ꧀꧉",
+        "kodim": "꧈ꦏꦺꦴꦣꦶꦩ꧀꧉",
+        "kodam": "꧈ꦏꦺꦴꦣꦩ꧀꧉",
+        "ugm": "꧈ꦈ꧈ꦒꦺ꧈ꦌꦩ꧀꧉",
+        "uny": "꧈ꦈ꧈ꦌꦤ꧀꧈ꦪꦺ꧉",
+        "upn": "꧈ꦈ꧈ꦥꦺ꧈ꦌꦤ꧀꧉",
+        "umy": "꧈ꦈ꧈ꦌꦩ꧀꧈ꦪꦺ꧉",
+        "tk": "꧈ꦠꦺ꧈ꦏ꧉",
+        "sd": "꧈ꦌꦱ꧀꧈ꦣꦺ꧉",
+        "sdn": "꧈ꦌꦱ꧀꧈ꦣꦺ꧈ꦌꦤ꧀꧉",
+        "mi": "꧈ꦌꦩ꧀꧈ꦆ꧉",
+        "min": "꧈ꦩꦶꦤ꧀꧉",
+        "mim": "꧈ꦩꦶꦩ꧀꧉",
+        "smp": "꧈ꦌꦱ꧀꧈ꦌꦩ꧀꧈ꦥꦺ꧉",
+        "smpn": "꧈ꦌꦱ꧀꧈ꦌꦩ꧀꧈ꦥꦺ꧈ꦌꦤ꧀꧉",
+        "mts": "꧈ꦌꦩ꧀꧈ꦠꦺ꧈ꦌꦱ꧀꧉",
+        "mtsn": "꧈ꦌꦩ꧀꧈ꦠꦺ꧈ꦌꦱ꧀꧈ꦌꦤ꧀꧉",
+        "sma": "꧈ꦌꦱ꧀꧈ꦌꦩ꧀꧈ꦄ꧉",
+        "sman": "꧈ꦌꦱ꧀꧈ꦌꦩ꧀꧈ꦄ꧈ꦌꦤ꧀꧉",
+        "smk": "꧈ꦌꦱ꧀꧈ꦌꦩ꧀꧈ꦏ꧉",
+        "smkn": "꧈ꦌꦱ꧀꧈ꦌꦩ꧀꧈ꦏ꧈ꦌꦤ꧀꧉",
+        "ma": "꧈ꦌꦩ꧀꧈ꦄ꧉",
+        "man": "꧈ꦩꦤ꧀꧉",
+        "gudep": "꧈ꦒꦸꦣꦼꦥ꧀꧉",
+        "kwarran": "꧈ꦏ꧀ꦮꦂꦫꦤ꧀꧉",
+        "kwarcab": "꧈ꦏ꧀ꦮꦂꦕꦧ꧀꧉",
+        "kwarda": "꧈ꦏ꧀ꦮꦂꦣ꧉",
+        // Istilah Pemerintahan & OPD DIY
+        "gubernur": "ꦒꦸꦧꦼꦂꦤꦸꦂ",
+        "yogyakarta": "ꦪꦺꦴꦒꦾꦏꦂꦠ",
+        "pemerintah": "ꦥꦼꦩꦼꦫꦶꦤ꧀ꦠꦃ",
+        "dewan": "ꦣꦺꦮꦤ꧀",
+        "perwakilan": "ꦥꦼꦂꦮꦏꦶꦭꦤ꧀",
+        "wakil": "ꦮꦏꦶꦭ꧀",
+        "sekretariat": "ꦱꦺꦏꦽꦠꦫꦶꦪꦠ꧀",
+        "sekretaris": "ꦱꦺꦏꦽꦠꦫꦶꦱ꧀",
+        "kepala": "ꦏꦼꦥꦭ",
+        "paniradya kaistimewan": "ꦥꦤꦶꦫꦢꦾꦏꦆꦱ꧀ꦠꦶꦩꦺꦮꦤ꧀",
+        "dprd": "꧈ꦣꦺ꧈ꦥꦺ꧈ꦌꦂ꧈ꦣꦺ꧉",
+        "inspektorat": "ꦆꦤ꧀\u200Cꦱ꧀ꦥꦺꦏ꧀ꦠꦺꦴꦫꦠ꧀",
+        "pariwisata koperasi dan usaha menengah": "ꦥꦫꦶꦮꦶꦱꦠꦏꦺꦴꦥꦼꦫꦱꦶꦣꦤ꧀ꦈꦱꦲꦩꦼꦤꦼꦔꦃ",
+        "perindustrian dan perdagangan": "ꦥꦺꦫꦶꦤ꧀ꦝꦸꦱ꧀ꦠꦿꦶꦪꦤ꧀ꦝꦤ꧀ꦥꦼꦂꦣꦒꦔꦤ꧀",
+        "pertanian dan ketahanan pangan": "ꦥꦼꦂꦠꦤꦶꦪꦤ꧀ꦝꦤ꧀ꦏꦼꦠꦲꦤꦤ꧀ꦥꦔꦤ꧀",
+        "lingkungan hidup dan transmigrasi": "ꦭꦶꦁꦏꦸꦔꦤ꧀ꦲꦶꦣꦸꦥ꧀ꦝꦤ꧀ꦠꦿꦤ꧀ꦱ꧀ꦩꦶꦒꦿꦱꦶ",
+        "pekerjaan umum, perumahan dan energi sumber daya mineral": "ꦥꦼꦏꦼꦂꦗꦄꦤ꧀ꦈꦩꦸꦩ꧀\u200Cꦥꦼꦫꦸꦩꦲꦤ꧀ꦝꦤ꧀ꦌꦤꦺꦂꦒꦶꦱꦸꦩ꧀ꦧꦼꦂꦣꦪꦩꦶꦤꦼꦫꦭ꧀",
+        "perhubungan": "ꦥꦼꦂꦲꦸꦧꦸꦔꦤ꧀",
+        "pertanahan dan tata ruang": "ꦥꦼꦂꦠꦤꦲꦤ꧀ꦝꦤ꧀ꦠꦠꦫꦸꦮꦁ",
+        "kundha niti mandala sarta tata sasana": "ꦏꦸꦤ꧀ꦢꦤꦶꦠꦶꦩꦤ꧀ꦢꦭꦱꦂꦠꦠꦠꦱꦱꦤ",
+        "komunikasi dan informatika": "ꦏꦺꦴꦩꦸꦤꦶꦏꦱꦶꦣꦤ꧀ꦆꦤ꧀ꦥ꦳ꦺꦴꦂꦩꦠꦶꦏ",
+        "perizinan dan penanaman modal": "ꦥꦼꦫꦶꦗ꦳ꦶꦤꦤ꧀ꦝꦤ꧀ꦥꦼꦤꦤꦩꦤ꧀ꦩꦺꦴꦣꦭ꧀",
+        "pendidikan, pemuda dan olahraga": "ꦥꦼꦤ꧀ꦝꦶꦣꦶꦏꦤ꧀\u200Cꦥꦼꦩꦸꦣꦣꦤ꧀ꦎꦭꦃꦫꦒ",
+        "perpustakaan dan arsip daerah": "ꦥꦼꦂꦥꦸꦱ꧀ꦠꦏꦄꦤ꧀ꦝꦤ꧀ꦄꦂꦱꦶꦥ꧀ꦝꦌꦫꦃ",
+        "sosial": "ꦱꦺꦴꦱꦶꦪꦭ꧀",
+        "kebudayaan": "ꦏꦼꦧꦸꦣꦪꦄꦤ꧀",
+        "kunda kabudayan": "ꦏꦸꦤ꧀ꦝꦏꦧꦸꦢꦪꦤ꧀",
+        "kundha kabudayan": "ꦏꦸꦤ꧀ꦝꦏꦧꦸꦢꦪꦤ꧀",
+        "pemberdayaan": "ꦥꦼꦩ꧀ꦧꦼꦂꦣꦪꦄꦤ꧀",
+        "perempuan": "ꦥꦼꦉꦩ꧀ꦥꦸꦮꦤ꧀",
+        "perlindungan anak": "ꦥꦼꦂꦭꦶꦤ꧀ꦝꦸꦔꦤ꧀ꦄꦤꦏ꧀",
+        "dan": "ꦣꦤ꧀",
+        "pengendalian penduduk": "ꦥꦼꦔꦼꦤ꧀ꦝꦭꦶꦪꦤ꧀ꦥꦼꦤ꧀ꦝꦸꦣꦸꦏ꧀",
+        "satuan": "ꦱꦠꦸꦮꦤ꧀",
+        "polisi pamong praja": "ꦥꦺꦴꦭꦶꦱꦶꦥꦩꦺꦴꦁꦥꦿꦗ",
+        "badan": "ꦧꦣꦤ꧀",
+        "perencanaan": "ꦥꦉꦤ꧀ꦕꦤꦄꦤ꧀",
+        "pengelola keuangan dan aset": "ꦥꦼꦔꦼꦭꦺꦴꦭꦏꦼꦈꦮꦔꦤ꧀ꦝꦤ꧀ꦄꦱꦺꦠ꧀",
+        "kepegawaian": "ꦏꦼꦥꦼꦒꦮꦻꦄꦤ꧀",
+        "pelatihan": "ꦥꦼꦭꦠꦶꦲꦤ꧀",
+        "penanggulangan": "ꦥꦼꦤꦁꦒꦸꦭꦔꦤ꧀",
+        "bencana": "ꦧꦼꦤ꧀ꦕꦤ",
+        "penghubung daerah": "ꦥꦼꦁꦲꦸꦧꦸꦁꦣꦌꦫꦃ",
+        "kesatuan bangsa dan politik": "ꦏꦼꦱꦠꦸꦮꦤ꧀ꦧꦁꦱꦣꦤ꧀ꦥꦺꦴꦭꦶꦠꦶꦏ꧀",
+        "pengembangan": "ꦥꦼꦔꦼꦩ꧀ꦧꦔꦤ꧀",
+        "teknologi tepat guna": "ꦠꦺꦏ꧀ꦤꦺꦴꦭꦺꦴꦒꦶꦠꦼꦥꦠ꧀ꦒꦸꦤ",
+        "pembenihan dan pengawasan": "ꦥꦼꦩ꧀ꦧꦼꦤꦶꦲꦤ꧀ꦝꦤ꧀ꦥꦼꦔꦮꦱꦤ꧀",
+        "mutu benih tanaman pertanian": "ꦩꦸꦠꦸꦧꦼꦤꦶꦃꦠꦤꦩꦤ꧀ꦥꦼꦂꦠꦤꦶꦪꦤ꧀",
+        "pengembangan sumber daya manusia": "ꦥꦼꦔꦼꦩ꧀ꦧꦔꦤ꧀ꦱꦸꦩ꧀ꦧꦼꦂꦣꦪꦩꦤꦸꦱꦶꦪ",
+        "pembibitan ternak dan diagnostik kehewanan": "ꦥꦼꦩ꧀ꦧꦶꦧꦶꦠꦤ꧀ꦠꦼꦂꦤꦏ꧀\u200Cꦣꦤ꧀ꦝꦶꦪꦒ꧀ꦤꦺꦴꦱ꧀ꦠꦶꦏ꧀ꦏꦼꦲꦺꦮꦤꦤ꧀"
+      };
+
+      /* =========================================================================
+         2. KAMUS TOPONIMI 5 KABUPATEN / KOTA SE-DIY
+         ========================================================================= */
+      const TOPONIMI_REF = {
+        // Kabupaten / Kota
+        "sleman": "ꦱ꧀ꦭꦺꦩꦤ꧀",
+        "bantul": "ꦧꦤ꧀ꦠꦸꦭ꧀",
+        "kulonprogo": "ꦏꦸꦭꦺꦴꦤ꧀ꦥꦿꦒ",
+        "kulon progo": "ꦏꦸꦭꦺꦴꦤ꧀ꦥꦿꦒ",
+        "gunungkidul": "ꦒꦸꦤꦸꦁꦏꦶꦢꦸꦭ꧀",
+        "kota yogyakarta": "ꦏꦺꦴꦠꦪꦺꦴꦒꦾꦏꦂꦠ",
+
+        // Kapanewon Sleman
+        "kapanewon gamping": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀ꦒꦩ꧀ꦥꦶꦁ",
+        "kapanewon godean": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀ꦒꦺꦴꦢꦺꦪꦤ꧀",
+        "kapanewon moyudan": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀ꦩꦺꦴꦪꦸꦢꦤ꧀",
+        "kapanewon minggir": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀ꦩꦶꦁꦒꦶꦂ",
+        "kapanewon seyegan": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀ꦱꦺꦪꦺꦒꦤ꧀",
+        "kapanewon mlati": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀\u200Cꦩ꧀ꦭꦛꦶ",
+        "kapanewon depok": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀ꦢꦺꦥꦺꦴꦏ꧀",
+        "kapanewon berbah": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀ꦧꦼꦂꦧꦃ",
+        "kapanewon prambanan": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀ꦥꦿꦩ꧀ꦧꦤꦤ꧀",
+        "kapanewon kalasan": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀ꦏꦭꦱꦤ꧀",
+        "kapanewon ngaglik": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀ꦔꦒ꧀ꦭꦶꦏ꧀",
+        "kapanewon sleman": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀\u200Cꦱ꧀ꦭꦺꦩꦤ꧀",
+        "kapanewon tempel": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀ꦠꦺꦩ꧀ꦥꦺꦭ꧀",
+        "kapanewon pakem": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀ꦥꦏꦼꦩ꧀",
+        "kapanewon turi": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀ꦠꦸꦫꦶ",
+        "kapanewon cangkringan": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀ꦕꦁꦏꦿꦶꦁꦔꦤ꧀",
+
+        // Kapanewon Bantul
+        "kapanewon bambanglipuro": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀ꦧꦩ꧀ꦧꦁꦭꦶꦥꦸꦫ",
+        "kapanewon banguntapan": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀ꦧꦔꦸꦤ꧀ꦠꦥꦤ꧀",
+        "kapanewon bantul": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀ꦧꦤ꧀ꦠꦸꦭ꧀",
+        "kapanewon dlingo": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀\u200Cꦢ꧀ꦭꦶꦔꦺꦴ",
+        "kapanewon imogiri": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀ꦲꦶꦩꦒꦶꦫꦶ",
+        "kapanewon jetis": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀ꦗꦼꦠꦶꦱ꧀",
+        "kapanewon kasihan": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀ꦏꦱꦶꦃꦲꦤ꧀",
+        "kapanewon kretek": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀ꦏꦿꦺꦠꦺꦏ꧀",
+        "kapanewon pajangan": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀ꦥꦗꦁꦔꦤ꧀",
+        "kapanewon pandak": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀ꦥꦤ꧀ꦢꦏ꧀",
+        "kapanewon piyungan": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀ꦥꦶꦪꦸꦁꦔꦤ꧀",
+        "kapanewon pleret": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀ꦥ꧀ꦭꦺꦫꦺꦠ꧀",
+        "kapanewon pundong": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀ꦥꦸꦤ꧀ꦝꦺꦴꦁ",
+        "kapanewon sanden": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀ꦱꦤ꧀ꦢꦺꦤ꧀",
+        "kapanewon sedayu": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀ꦱꦼꦢꦪꦸ",
+        "kapanewon sewon": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀ꦱꦺꦮꦺꦴꦤ꧀",
+        "kapanewon srandakan": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀ꦱꦿꦤ꧀ꦢꦏ꧀ꦏꦤ꧀",
+
+        // Kapanewon Kulon Progo
+        "kapanewon galur": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀ꦒꦭꦸꦂ",
+        "kapanewon girimulyo": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀ꦒꦶꦫꦶꦩꦸꦭꦾ",
+        "kapanewon kalibawang": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀ꦏꦭꦶꦧꦮꦁ",
+        "kapanewon kokap": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀ꦏꦺꦴꦏꦥ꧀",
+        "kapanewon lendah": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀ꦭꦼꦤ꧀ꦢꦃ",
+        "kapanewon nanggulan": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀ꦤꦁꦒꦸꦭ꧀ꦭꦤ꧀",
+        "kapanewon panjatan": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀ꦥꦚ꧀ꦗꦠ꧀ꦠꦤ꧀",
+        "kapanewon pengasih": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀ꦥꦼꦔꦱꦶꦃ",
+        "kapanewon samigaluh": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀ꦱꦩꦶꦒꦭꦸꦃ",
+        "kapanewon sentolo": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀ꦱꦼꦤ꧀ꦠꦺꦴꦭꦺꦴ",
+        "kapanewon temon": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀ꦠꦼꦩꦺꦴꦤ꧀",
+        "kapanewon wates": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀ꦮꦠꦼꦱ꧀",
+
+        // Kapanewon Gunungkidul
+        "kapanewon wonosari": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀ꦮꦤꦱꦫꦶ",
+        "kapanewon nglipar": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀\u200Cꦔ꧀ꦭꦶꦥꦂ",
+        "kapanewon playen": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀ꦥ꧀ꦭꦪꦼꦤ꧀",
+        "kapanewon patuk": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀ꦥꦠꦸꦏ꧀",
+        "kapanewon paliyan": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀ꦥꦭꦶꦪꦤ꧀",
+        "kapanewon panggang": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀ꦥꦁꦒꦁ",
+        "kapanewon tepus": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀ꦠꦼꦥꦸꦱ꧀",
+        "kapanewon semanu": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀ꦱꦼꦩꦤꦸ",
+        "kapanewon karangmojo": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀ꦏꦫꦁꦩꦗ",
+        "kapanewon ponjong": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀ꦥꦺꦴꦚ꧀ꦗꦺꦴꦁ",
+        "kapanewon rongkop": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀ꦫꦺꦴꦁꦏꦺꦴꦥ꧀",
+        "kapanewon semin": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀ꦱꦼꦩꦶꦤ꧀",
+        "kapanewon ngawen": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀ꦔꦮꦺꦤ꧀",
+        "kapanewon gedangsari": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀ꦒꦼꦣꦁꦱꦫꦶ",
+        "kapanewon saptosari": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀ꦱꦥ꧀ꦠꦱꦫꦶ",
+        "kapanewon girisubo": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀ꦒꦶꦫꦶꦱꦸꦧ",
+        "kapanewon tanjungsari": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀ꦠꦚ꧀ꦗꦸꦁꦱꦫꦶ",
+        "kapanewon purwosari": "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀ꦥꦸꦂꦮꦱꦫꦶ",
+
+        // Kemantren Kota Yogyakarta
+        "kemantren gondomanan": "ꦏꦼꦩꦤ꧀ꦠꦿꦺꦤ꧀ꦒꦺꦴꦤ꧀ꦢꦩꦤꦤ꧀",
+        "kemantren gedongtengen": "ꦏꦼꦩꦤ꧀ꦠꦿꦺꦤ꧀ꦒꦼꦣꦺꦴꦁꦠꦼꦔꦼꦤ꧀",
+        "kemantren wirobrajan": "ꦏꦼꦩꦤ꧀ꦠꦿꦺꦤ꧀ꦮꦶꦫꦧꦿꦗꦤ꧀",
+        "kemantren tegalrejo": "ꦏꦼꦩꦤ꧀ꦠꦿꦺꦤ꧀ꦠꦼꦒꦭ꧀ꦉꦗ",
+        "kemantren umbulharjo": "ꦏꦼꦩꦤ꧀ꦠꦿꦺꦤ꧀ꦲꦸꦩ꧀ꦧꦸꦭ꧀ꦲꦂꦗ",
+        "kemantren mantrijeron": "ꦏꦼꦩꦤ꧀ꦠꦿꦺꦤ꧀ꦩꦤ꧀ꦠꦿꦶꦗꦼꦫꦺꦴꦤ꧀",
+        "kemantren kraton": "ꦏꦼꦩꦤ꧀ꦠꦿꦺꦤ꧀ꦏꦿꦠꦺꦴꦤ꧀",
+        "kemantren mergangsan": "ꦏꦼꦩꦤ꧀ꦠꦿꦺꦤ꧀ꦩꦼꦂꦒꦁꦱꦤ꧀",
+        "kemantren ngampilan": "ꦏꦼꦩꦤ꧀ꦠꦿꦺꦤ꧀ꦔꦩ꧀ꦥꦶꦭ꧀ꦭꦤ꧀",
+        "kemantren pakualaman": "ꦏꦼꦩꦤ꧀ꦠꦿꦺꦤ꧀ꦥꦏꦸꦄꦭꦩ꧀ꦩꦤ꧀",
+        "kemantren gondokusuman": "ꦏꦼꦩꦤ꧀ꦠꦿꦺꦤ꧀ꦒꦺꦴꦤ꧀ꦢꦏꦸꦱꦸꦩꦤ꧀",
+        "kemantren jetis": "ꦏꦼꦩꦤ꧀ꦠꦿꦺꦤ꧀ꦗꦼꦠꦶꦱ꧀",
+        "kemantren danurejan": "ꦏꦼꦩꦤ꧀ꦠꦿꦺꦤ꧀ꦢꦤꦸꦉꦗꦤ꧀",
+        "kemantren kotagede": "ꦏꦼꦩꦤ꧀ꦠꦿꦺꦤ꧀ꦏꦺꦴꦠꦒꦼꦣꦺ"
+      };
+
+      // Kalurahan Sleman
+      const SLEMAN_KAL = {
+        "trirenggo": "ꦠꦿꦶꦉꦁꦒ",
+        "jogotirto": "ꦗꦒꦠꦶꦂꦠ",
+        "sendangtirto": "ꦱꦼꦤ꧀ꦝꦁꦠꦶꦂꦠ",
+        "tegaltirto": "ꦠꦼꦒꦭ꧀ꦠꦶꦂꦠ",
+        "kalitirto": "ꦏꦭꦶꦠꦶꦂꦠ",
+        "caturtunggal": "ꦕꦠꦸꦂꦠꦸꦁꦒꦭ꧀",
+        "maguwoharjo": "ꦩꦒꦸꦮꦲꦂꦗ",
+        "condongcatur": "ꦕꦺꦴꦤ꧀ꦝꦺꦴꦁꦕꦠꦸꦂ",
+        "trihanggo": "ꦠꦿꦶꦲꦁꦒ",
+        "banyuraden": "ꦧꦚꦸꦫꦢꦺꦤ꧀",
+        "ambarketawang": "ꦲꦩ꧀ꦧꦂꦏꦼꦠꦮꦁ",
+        "balecatur": "ꦧꦭꦺꦕꦠꦸꦂ",
+        "nogotirto": "ꦤꦒꦠꦶꦂꦠ",
+        "sidoagung": "ꦱꦶꦢꦲꦒꦸꦁ",
+        "sidoarum": "ꦱꦶꦢꦲꦫꦸꦩ꧀",
+        "sidokarto": "ꦱꦶꦢꦏꦂꦠ",
+        "sidoluhur": "ꦱꦶꦢꦭꦸꦲꦸꦂ",
+        "sidomoyo": "ꦱꦶꦢꦩꦪ",
+        "sidorejo": "ꦱꦶꦢꦉꦗ",
+        "purwomartani": "ꦥꦸꦂꦮꦩꦂꦠꦤꦶ",
+        "selomartani": "ꦱꦺꦭꦩꦂꦠꦤꦶ",
+        "tamanmartani": "ꦠꦩꦤ꧀ꦩꦂꦠꦤꦶ",
+        "tirtomartani": "ꦠꦶꦂꦠꦩꦂꦠꦤꦶ",
+        "sendangarum": "ꦱꦼꦤ꧀ꦝꦁꦲꦫꦸꦩ꧀",
+        "sendangmulyo": "ꦱꦼꦤ꧀ꦝꦁꦩꦸꦭꦾ",
+        "sendangrejo": "ꦱꦼꦤ꧀ꦝꦁꦉꦗ",
+        "sendangagung": "ꦱꦼꦤ꧀ꦝꦁꦲꦒꦸꦁ",
+        "sendangsari": "ꦱꦼꦤ꧀ꦝꦁꦱꦫꦶ",
+        "sinduadi": "ꦱꦶꦤ꧀ꦢꦸꦲꦢꦶ",
+        "sendangadi": "ꦱꦼꦤ꧀ꦝꦁꦲꦢꦶ",
+        "tlogodadi": "\u200Cꦠ꧀ꦭꦒꦢꦢꦶ",
+        "tirtoadi": "ꦠꦶꦂꦠꦲꦢꦶ",
+        "sumberadi": "ꦱꦸꦩ꧀ꦧꦼꦂꦲꦢꦶ",
+        "sumberagung": "ꦱꦸꦩ꧀ꦧꦼꦂꦲꦒꦸꦁ",
+        "sumberarum": "ꦱꦸꦩ꧀ꦧꦼꦂꦲꦫꦸꦩ꧀",
+        "sumberrahayu": "ꦱꦸꦩ꧀ꦧꦼꦂꦫꦲꦪꦸ",
+        "sumbersari": "ꦱꦸꦩ꧀ꦧꦼꦂꦱꦫꦶ",
+        "donoharjo": "ꦢꦤꦲꦂꦗ",
+        "minomartani": "ꦩꦶꦤꦩꦂꦠꦤꦶ",
+        "sardonoharjo": "ꦱꦂꦢꦤꦲꦂꦗ",
+        "sariharjo": "ꦱꦫꦶꦲꦂꦗ",
+        "sukoharjo": "ꦱꦸꦏꦲꦂꦗ",
+        "sinduharjo": "ꦱꦶꦤ꧀ꦢꦸꦲꦂꦗ",
+        "bimomartani": "ꦧꦶꦩꦩꦂꦠꦤꦶ",
+        "sindumartani": "ꦱꦶꦤ꧀ꦢꦸꦩꦂꦠꦤꦶ",
+        "umbulmartani": "ꦲꦸꦩ꧀ꦧꦸꦭꦩꦂꦠꦤꦶ",
+        "wedomartani": "ꦮꦺꦣꦩꦂꦠꦤꦶ",
+        "widodomartani": "ꦮꦶꦢꦢꦩꦂꦠꦤꦶ",
+        "candibinangun": "ꦕꦤ꧀ꦝꦶꦧꦶꦤꦔꦸꦤ꧀",
+        "hargobinangun": "ꦲꦂꦒꦧꦶꦤꦔꦸꦤ꧀",
+        "harjobinangun": "ꦲꦂꦗꦧꦶꦤꦔꦸꦤ꧀",
+        "pakembinangun": "ꦥꦏꦼꦩ꧀ꦧꦶꦤꦔꦸꦤ꧀",
+        "purwobinangun": "ꦥꦸꦂꦮꦧꦶꦤꦔꦸꦤ꧀",
+        "bokoharjo": "ꦧꦏꦲꦂꦗ",
+        "gayamharjo": "ꦒꦪꦩ꧀ꦲꦂꦗ",
+        "madurejo": "ꦩꦢꦸꦉꦗ",
+        "sambirejo": "ꦱꦩ꧀ꦧꦶꦲꦂꦗ",
+        "sumberharjo": "ꦱꦸꦩ꧀ꦧꦼꦂꦲꦂꦗ",
+        "wukirharjo": "ꦮꦸꦏꦶꦂꦲꦂꦗ",
+        "margoagung": "ꦩꦂꦒꦲꦒꦸꦁ",
+        "margodadi": "ꦩꦂꦒꦢꦢꦶ",
+        "margokaton": "ꦩꦂꦒꦏꦠꦺꦴꦤ꧀",
+        "margoluwih": "ꦩꦂꦒꦭꦸꦮꦶꦃ",
+        "margomulyo": "ꦩꦂꦒꦩꦸꦭꦾ",
+        "tridadi": "ꦠꦿꦶꦢꦢꦶ",
+        "pandowoharjo": "ꦥꦤ꧀ꦝꦮꦲꦂꦗ",
+        "trimulyo": "ꦠꦿꦶꦩꦸꦭꦾ",
+        "triharjo": "ꦠꦿꦶꦲꦂꦗ",
+        "caturharjo": "ꦕꦠꦸꦂꦲꦂꦗ",
+        "banyurejo": "ꦧꦚꦸꦉꦗ",
+        "lumbungrejo": "ꦭꦸꦩ꧀ꦧꦸꦁꦉꦗ",
+        "margorejo": "ꦩꦂꦒꦉꦗ",
+        "merdikorejo": "ꦩꦼꦂꦢꦶꦉꦗ",
+        "mororejo": "ꦩꦫꦉꦗ",
+        "pondokrejo": "ꦥꦺꦴꦤ꧀ꦝꦺꦴꦏ꧀ꦉꦗ",
+        "sumberrejo": "ꦱꦸꦩ꧀ꦧꦼꦂꦉꦗ",
+        "tambakrejo": "ꦠꦩ꧀ꦧꦏ꧀ꦉꦗ",
+        "bangunkerto": "ꦧꦔꦸꦤ꧀ꦏꦂꦠ",
+        "donokerto": "ꦢꦤꦏꦼꦂꦠ",
+        "girikerto": "ꦒꦶꦫꦶꦏꦼꦂꦠ",
+        "wonokerto": "ꦮꦤꦏꦼꦂꦠ",
+        "argomulyo": "ꦲꦂꦒꦩꦸꦭꦾ",
+        "glagaharjo": "\u200Cꦒ꧀ꦭꦒꦃꦲꦂꦗ",
+        "kepuharjo": "ꦏꦼꦥꦸꦃꦲꦂꦗ",
+        "umbulharjo": "ꦲꦸꦩ꧀ꦧꦸꦭ꧀ꦲꦂꦗ",
+        "wukirsari": "ꦮꦸꦏꦶꦂꦱꦫꦶ"
+      };
+
+      // Kalurahan Bantul
+      const BANTUL_KAL = {
+        "mulyodadi": "ꦩꦸꦭꦾꦢꦢꦶ",
+        "sidomulyo": "ꦱꦶꦢꦩꦸꦭꦾ",
+        "sumbermulyo": "ꦱꦸꦩ꧀ꦧꦼꦂꦩꦸꦭꦾ",
+        "banguntapan": "ꦧꦔꦸꦤ꧀ꦠꦥꦤ꧀",
+        "baturetno": "ꦧꦠꦸꦉꦠ꧀ꦤ",
+        "jagalan": "ꦗꦒꦭ꧀ꦭꦤ꧀",
+        "jambidan": "ꦗꦩ꧀ꦧꦶꦢ꧀ꦢꦤ꧀",
+        "potorono": "ꦥꦠꦫꦤ",
+        "singosaren": "ꦱꦶꦔꦱꦫꦺꦤ꧀",
+        "tamanan": "ꦠꦩꦤ꧀ꦤꦤ꧀",
+        "wirokerten": "ꦮꦶꦫꦏꦼꦂꦠꦺꦤ꧀",
+        "palbapang": "ꦥꦭ꧀ꦧꦥꦁ",
+        "ringinharjo": "ꦫꦶꦔꦶꦤ꧀ꦲꦂꦗ",
+        "sabdodadi": "ꦱꦧ꧀ꦢꦢꦶ",
+        "trirenggo": "ꦠꦿꦶꦉꦁꦒ",
+        "dlingo": "ꦢ꧀ꦭꦶꦔꦺꦴ",
+        "jatimulyo": "ꦗꦠꦶꦩꦸꦭꦾ",
+        "mangunan": "ꦩꦔꦸꦤ꧀ꦤꦤ꧀",
+        "muntuk": "ꦩꦸꦤ꧀ꦛꦸꦏ꧀",
+        "temuwuh": "ꦠꦼꦩꦸꦮꦸꦃ",
+        "terong": "ꦠꦺꦫꦺꦴꦁ",
+        "girirejo": "ꦒꦶꦫꦶꦉꦗ",
+        "imogiri": "ꦲꦶꦩꦒꦶꦫꦶ",
+        "karangtalun": "ꦏꦫꦁꦠꦭꦸꦤ꧀",
+        "karangtengah": "ꦏꦫꦁꦠꦼꦔꦃ",
+        "kebonagung": "ꦏꦼꦧꦺꦴꦤ꧀ꦲꦒꦸꦁ",
+        "selopamioro": "ꦱꦺꦭꦥꦩꦶꦪꦫ",
+        "sriharjo": "ꦱꦿꦶꦲꦂꦗ",
+        "canden": "ꦕꦤ꧀ꦢꦺꦤ꧀",
+        "patalan": "ꦥꦠꦭ꧀ꦭꦤ꧀",
+        "bangunjiwo": "ꦧꦔꦸꦚ꧀ꦗꦶꦮ",
+        "ngestiharjo": "ꦔꦺꦱ꧀ꦠꦶꦲꦂꦗ",
+        "tamantirto": "ꦠꦩꦤ꧀ꦠꦶꦂꦠ",
+        "tirtonirmolo": "ꦠꦶꦂꦠꦤꦶꦂꦩꦭ",
+        "donotirto": "ꦢꦤꦠꦶꦂꦠ",
+        "parangtritis": "ꦥꦫꦁꦠꦿꦶꦠꦶꦱ꧀",
+        "tirtohargo": "ꦠꦶꦂꦠꦲꦂꦒ",
+        "tirtohanggo": "ꦠꦶꦂꦠꦲꦁꦒ",
+        "tirtosari": "ꦠꦶꦂꦠꦱꦫꦶ",
+        "guwosari": "ꦒꦸꦮꦱꦫꦶ",
+        "triwidadi": "ꦠꦿꦶꦮꦶꦢꦢꦶ",
+        "gilangharjo": "ꦒꦶꦭꦁꦲꦂꦗ",
+        "wijirejo": "ꦮꦶꦗꦶꦉꦗ",
+        "sitimulyo": "ꦱꦶꦠꦶꦩꦸꦭꦾ",
+        "srimulyo": "ꦱꦿꦶꦩꦸꦭꦾ",
+        "srimartani": "ꦱꦿꦶꦩꦂꦠꦤꦶ",
+        "bawuran": "ꦧꦮꦸꦂꦫꦤ꧀",
+        "pleret": "ꦥ꧀ꦭꦺꦫꦺꦠ꧀",
+        "segoroyoso": "ꦱꦼꦒꦫꦪꦱ",
+        "wonokromo": "ꦮꦤꦏꦿꦩ",
+        "wonolelo": "ꦮꦤꦭꦺꦭ",
+        "panjangrejo": "ꦥꦚ꧀ꦗꦁꦉꦗ",
+        "seloharjo": "ꦱꦺꦭꦲꦂꦗ",
+        "srihardono": "ꦱꦿꦶꦲꦂꦢꦤ",
+        "gadingharjo": "ꦒꦢꦶꦁꦲꦂꦗ",
+        "gadingsari": "ꦒꦢꦶꦁꦱꦫꦶ",
+        "murtigading": "ꦩꦸꦂꦠꦶꦒꦢꦶꦁ",
+        "srigading": "ꦱꦿꦶꦒꦢꦶꦁ",
+        "argodadi": "ꦲꦂꦒꦢꦢꦶ",
+        "argorejo": "ꦲꦂꦒꦉꦗ",
+        "argosari": "ꦲꦂꦒꦱꦫꦶ",
+        "bangunharjo": "ꦧꦔꦸꦤ꧀ꦲꦂꦗ",
+        "panggungharjo": "ꦥꦁꦒꦸꦁꦲꦂꦗ",
+        "timbulharjo": "ꦠꦶꦩ꧀ꦧꦸꦭ꧀ꦲꦂꦗ",
+        "poncosari": "ꦥꦺꦴꦚ꧀ꦕꦱꦫꦶ",
+        "trimurti": "ꦠꦿꦶꦩꦸꦂꦠꦶ"
+      };
+
+      // Kalurahan Kulon Progo
+      const KP_KAL = {
+        "banaran": "ꦧꦤꦂꦫꦤ꧀",
+        "banguncipto": "ꦧꦔꦸꦚ꧀ꦕꦶꦥ꧀ꦠ",
+        "banjararum": "ꦧꦚ꧀ꦗꦂꦲꦫꦸꦩ꧀",
+        "banjarasri": "ꦧꦚ꧀ꦗꦂꦲꦱꦿꦶ",
+        "banjarharjo": "ꦧꦚ꧀ꦗꦂꦲꦂꦗ",
+        "banjaroya": "ꦧꦚ꧀ꦗꦂꦲꦺꦴꦪ",
+        "banjarsari": "ꦧꦚ꧀ꦗꦂꦱꦫꦶ",
+        "banyuroto": "ꦧꦚꦸꦫꦠ",
+        "bendungan": "ꦧꦼꦤ꧀ꦝꦸꦁꦔꦤ꧀",
+        "bojong": "ꦧꦺꦴꦗꦺꦴꦁ",
+        "brosot": "ꦧꦿꦺꦴꦱꦺꦴꦠ꧀",
+        "bugel": "ꦧꦸꦒꦼꦭ꧀",
+        "bumirejo": "ꦧꦸꦩꦶꦉꦗ",
+        "cerme": "ꦕꦼꦂꦩꦺ",
+        "demangrejo": "ꦢꦼꦩꦁꦉꦗ",
+        "demen": "ꦢꦼꦩꦼꦤ꧀",
+        "depok": "ꦢꦺꦥꦺꦴꦏ꧀",
+        "garongan": "ꦒꦫꦺꦴꦁꦔꦤ꧀",
+        "giripeni": "ꦒꦶꦫꦶꦥꦺꦤꦶ",
+        "giripurwo": "ꦒꦶꦫꦶꦥꦸꦂꦮ",
+        "glagah": "ꦒ꧀ꦭꦒꦃ",
+        "gotakan": "ꦒꦺꦴꦠꦏ꧀ꦏꦤ꧀",
+        "gulurejo": "ꦒꦸꦭꦸꦉꦗ",
+        "hargomulyo": "ꦲꦂꦒꦩꦸꦭꦾ",
+        "hargorejo": "ꦲꦂꦒꦉꦗ",
+        "hargotirto": "ꦲꦂꦒꦠꦶꦂꦠ",
+        "hargowilis": "ꦲꦂꦒꦮꦶꦭꦶꦱ꧀",
+        "jangkaran": "ꦗꦁꦏꦂꦫꦤ꧀",
+        "janten": "ꦗꦤ꧀ꦠꦺꦤ꧀",
+        "jatirejo": "ꦗꦠꦶꦉꦗ",
+        "jatisarono": "ꦗꦠꦶꦱꦫꦤ",
+        "kaliagung": "ꦏꦭꦶꦲꦒꦸꦁ",
+        "kalidengen": "ꦏꦭꦶꦢꦼꦔꦼꦤ꧀",
+        "kaligintung": "ꦏꦭꦶꦒꦶꦤ꧀ꦠꦸꦁ",
+        "kalirejo": "ꦏꦭꦶꦉꦗ",
+        "kanoman": "ꦏꦤꦺꦴꦩ꧀ꦩꦤ꧀",
+        "karangsari": "ꦏꦫꦁꦱꦫꦶ",
+        "karangsewu": "ꦏꦫꦁꦱꦺꦮꦸ",
+        "karangwuluh": "ꦏꦫꦁꦮꦸꦭꦸꦃ",
+        "karangwuni": "ꦏꦫꦁꦮꦸꦤꦶ",
+        "kebonrejo": "ꦏꦼꦧꦺꦴꦤ꧀ꦉꦗ",
+        "kedungsari": "ꦏꦼꦣꦸꦁꦱꦫꦶ",
+        "kembang": "ꦏꦼꦩ꧀ꦧꦁ",
+        "kranggan": "ꦏꦿꦁꦒꦤ꧀",
+        "krembangan": "ꦏꦽꦩ꧀ꦧꦁꦔꦤ꧀",
+        "kulwaru": "ꦏꦸꦭ꧀ꦮꦫꦸ",
+        "margosari": "ꦩꦂꦒꦱꦫꦶ",
+        "ngargosari": "ꦔꦂꦒꦱꦫꦶ",
+        "ngentakrejo": "ꦔꦼꦤ꧀ꦠꦏ꧀ꦉꦗ",
+        "nomporejo": "ꦤꦩ꧀ꦥꦉꦗ",
+        "pagerharjo": "ꦥꦒꦼꦂꦲꦂꦗ",
+        "palihan": "ꦥꦭꦶꦃꦲꦤ꧀",
+        "pandowan": "ꦥꦤ꧀ꦢꦺꦴꦮꦤ꧀",
+        "panjatan": "ꦥꦚ꧀ꦗꦠ꧀ꦠꦤ꧀",
+        "pendoworejo": "ꦥꦼꦤ꧀ꦝꦮꦉꦗ",
+        "pengasih": "ꦥꦼꦔꦱꦶꦃ",
+        "plumbon": "ꦥ꧀ꦭꦸꦩ꧀ꦧꦺꦴꦤ꧀",
+        "purwoharjo": "ꦥꦸꦂꦮꦲꦂꦗ",
+        "purwosari": "ꦥꦸꦂꦮꦱꦫꦶ",
+        "salamrejo": "ꦱꦭꦩ꧀ꦉꦗ",
+        "sentolo": "ꦱꦼꦤ꧀ꦠꦺꦴꦭꦺꦴ",
+        "sidoharjo": "ꦱꦶꦢꦲꦂꦗ",
+        "sindutan": "ꦱꦶꦤ꧀ꦝꦸꦠ꧀ꦠꦤ꧀",
+        "sogan": "ꦱꦺꦴꦒꦤ꧀",
+        "srikayangan": "ꦱꦿꦶꦏꦪꦔꦤ꧀",
+        "sukoreno": "ꦱꦸꦏꦉꦤ",
+        "tanjungharjo": "ꦠꦚ꧀ꦗꦸꦁꦲꦂꦗ",
+        "tawangsari": "ꦠꦮꦁꦱꦫꦶ",
+        "tayuban": "ꦠꦪꦸꦧ꧀ꦧꦤ꧀",
+        "temon kulon": "ꦠꦼꦩꦺꦴꦤ꧀ꦏꦸꦭꦺꦴꦤ꧀",
+        "temon wetan": "ꦠꦼꦩꦺꦴꦤ꧀ꦮꦺꦠꦤ꧀",
+        "tirtarahayu": "ꦠꦶꦂꦠꦫꦲꦪꦸ",
+        "tirtorahayu": "ꦠꦶꦂꦠꦫꦲꦪꦸ",
+        "tuksono": "ꦠꦸꦏ꧀ꦱꦤ",
+        "wahyu harjo": "ꦮꦃꦪꦸꦲꦂꦗ",
+        "wijimulyo": "ꦮꦶꦗꦶꦩꦸꦭꦾ"
+      };
+
+      // Kalurahan Gunungkidul
+      const GK_KAL = {
+        "baleharjo": "ꦧꦭꦺꦲꦂꦗ",
+        "balong": "ꦧꦭꦺꦴꦁ",
+        "bandung": "ꦧꦤ꧀ꦝꦸꦁ",
+        "banjarejo": "ꦧꦚ꧀ꦗꦂꦉꦗ",
+        "banyusoco": "ꦧꦚꦸꦱꦺꦴꦕ",
+        "bedoyo": "ꦧꦼꦣꦪ",
+        "beji": "ꦧꦺꦗꦶ",
+        "bejiharjo": "ꦧꦺꦗꦶꦲꦂꦗ",
+        "bendung": "ꦧꦼꦤ꧀ꦝꦸꦁ",
+        "bleberan": "ꦧ꧀ꦭꦺꦧꦺꦂꦫꦤ꧀",
+        "bohol": "ꦧꦺꦴꦲꦺꦴꦭ꧀",
+        "botodayakan": "ꦧꦠꦢꦪꦏ꧀ꦏꦤ꧀",
+        "bulurejo": "ꦧꦸꦭꦸꦉꦗ",
+        "bunder": "ꦧꦸꦤ꧀ꦢꦼꦂ",
+        "candirejo": "ꦕꦤ꧀ꦢꦶꦉꦗ",
+        "dadapayu": "ꦢꦢꦥ꧀ꦲꦪꦸ",
+        "dengok": "ꦢꦼꦔꦺꦴꦏ꧀",
+        "duwet": "ꦢꦸꦮꦼꦠ꧀",
+        "gading": "ꦒꦣꦶꦁ",
+        "gari": "ꦒꦫꦶ",
+        "gedangrejo": "ꦒꦼꦣꦁꦉꦗ",
+        "gedangsari": "ꦒꦼꦣꦁꦱꦫꦶ",
+        "genjahan": "ꦒꦼꦚ꧀ꦗꦃꦲꦤ꧀",
+        "getas": "ꦒꦼꦠꦱ꧀",
+        "giriasih": "ꦒꦶꦫꦶꦲꦱꦶꦃ",
+        "giricahyo": "ꦒꦶꦫꦶꦕꦃꦪ",
+        "giriharjo": "ꦒꦶꦫꦶꦲꦂꦗ",
+        "girijati": "ꦒꦶꦫꦶꦗꦠꦶ",
+        "girikarto": "ꦒꦶꦫꦶꦏꦂꦠ",
+        "girimulyo": "ꦒꦶꦫꦶꦩꦸꦭꦾ",
+        "giring": "ꦒꦶꦫꦶꦁ",
+        "giripanggung": "ꦒꦶꦫꦶꦥꦁꦒꦸꦁ",
+        "girisekar": "ꦒꦶꦫꦶꦱꦼꦏꦂ",
+        "girisubo": "ꦒꦶꦫꦶꦱꦸꦧ",
+        "girisuko": "ꦒꦶꦫꦶꦱꦸꦏ",
+        "giritirto": "ꦒꦶꦫꦶꦠꦶꦂꦠ",
+        "giriwungu": "ꦒꦶꦫꦶꦮꦸꦔꦸ",
+        "gombang": "ꦒꦺꦴꦩ꧀ꦧꦁ",
+        "grogol": "ꦒꦿꦺꦴꦒꦺꦴꦭ꧀",
+        "hargosari": "ꦲꦂꦒꦱꦫꦶ",
+        "jatiayu": "ꦗꦠꦶꦲꦪꦸ",
+        "jepitu": "ꦗꦼꦥꦶꦠꦸ",
+        "jerukwudel": "ꦗꦼꦫꦸꦏ꧀ꦮꦸꦢꦼꦭ꧀",
+        "jetis": "ꦗꦼꦠꦶꦱ꧀",
+        "jurangjero": "ꦗꦸꦫꦁꦗꦼꦫꦺꦴ",
+        "kalitekuk": "ꦏꦭꦶꦠꦼꦏꦸꦏ꧀",
+        "kampung": "ꦏꦩ꧀ꦥꦸꦁ",
+        "kanigoro": "ꦏꦤꦶꦒꦫ",
+        "karangasem": "ꦏꦫꦁꦔꦱꦼꦩ꧀",
+        "karangawen": "ꦏꦫꦁꦔꦮꦺꦤ꧀",
+        "karangduwet": "ꦏꦫꦁꦢꦸꦮꦼꦠ꧀",
+        "karangmojo": "ꦏꦫꦁꦩꦗ",
+        "karangrejek": "ꦏꦫꦁꦫꦺꦗꦺꦏ꧀",
+        "katongan": "ꦏꦠꦺꦴꦁꦔꦤ꧀",
+        "kedungkeris": "ꦏꦼꦣꦸꦁꦏꦼꦫꦶꦱ꧀",
+        "kedungpoh": "ꦏꦼꦣꦸꦁꦥꦺꦴꦃ",
+        "kelor": "ꦏꦺꦭꦺꦴꦂ",
+        "kemadang": "ꦏꦼꦩꦢꦁ",
+        "kemejing": "ꦏꦼꦩꦼꦗꦶꦁ",
+        "kemiri": "ꦏꦼꦩꦶꦫꦶ",
+        "kenteng": "ꦏꦼꦤ꧀ꦠꦺꦁ",
+        "kepek": "ꦏꦺꦥꦺꦏ꧀",
+        "krambilsawit": "ꦏꦿꦩ꧀ꦧꦶꦭ꧀ꦱꦮꦶꦠ꧀",
+        "logandeng": "ꦭꦺꦴꦒꦤ꧀ꦝꦼꦁ",
+        "melikan": "ꦩꦼꦭꦶꦏ꧀ꦏꦤ꧀",
+        "mertelu": "ꦩꦼꦂꦠꦼꦭꦸ",
+        "monggol": "ꦩꦺꦴꦁꦒꦺꦴꦭ꧀",
+        "mulo": "ꦩꦸꦭ",
+        "mulusan": "ꦩꦸꦭꦸꦱ꧀ꦱꦤ꧀",
+        "natah": "ꦤꦠꦃ",
+        "ngalang": "ꦔꦭꦁ",
+        "ngawen": "ꦔꦮꦺꦤ꧀",
+        "ngawis": "ꦔꦮꦶꦱ꧀",
+        "ngawu": "ꦔꦮꦸ",
+        "ngeposari": "ꦔꦼꦥꦺꦴꦱꦫꦶ",
+        "ngipak": "ꦔꦶꦥꦏ꧀",
+        "nglanggeran": "ꦔ꧀ꦭꦁꦒꦼꦂꦫꦤ꧀",
+        "nglegi": "ꦔ꧀ꦭꦼꦒꦶ",
+        "ngleri": "ꦔ꧀ꦭꦺꦫꦶ",
+        "nglindur": "ꦔ꧀ꦭꦶꦤ꧀ꦢꦸꦂ",
+        "nglipar": "ꦔ꧀ꦭꦶꦥꦂ",
+        "ngloro": "ꦔ꧀ꦭꦺꦴꦫꦺꦴ",
+        "ngoro oro": "ꦔꦫꦲꦫ",
+        "ngunut": "ꦔꦸꦤꦸꦠ꧀",
+        "pacarejo": "ꦥꦕꦂꦉꦗ",
+        "paliyan": "ꦥꦭꦶꦪꦤ꧀",
+        "pampang": "ꦥꦩ꧀ꦥꦁ",
+        "panggang": "ꦥꦁꦒꦁ",
+        "patuk": "ꦥꦠꦸꦏ꧀",
+        "pengkok": "ꦥꦺꦁꦏꦺꦴꦏ꧀",
+        "pengkol": "ꦥꦺꦁꦏꦺꦴꦭ꧀",
+        "petir": "ꦥꦼꦠꦶꦂ",
+        "pilangrejo": "ꦥꦶꦭꦁꦉꦗ",
+        "piyaman": "ꦥꦶꦪꦩꦤ꧀",
+        "planjan": "ꦥ꧀ꦭꦚ꧀ꦗꦤ꧀",
+        "playen": "ꦥ꧀ꦭꦪꦼꦤ꧀",
+        "plembutan": "ꦥ꧀ꦭꦼꦩ꧀ꦧꦸꦠ꧀ꦠꦤ꧀",
+        "ponjong": "ꦥꦺꦴꦚ꧀ꦗꦺꦴꦁ",
+        "pringombo": "ꦥꦿꦶꦁꦔꦩ꧀ꦧ",
+        "pucanganom": "ꦥꦸꦕꦁꦲꦤꦺꦴꦩ꧀",
+        "pucung": "ꦥꦸꦕꦸꦁ",
+        "pulutan": "ꦥꦸꦭꦸꦠ꧀ꦠꦤ꧀",
+        "pundungsari": "ꦥꦸꦤ꧀ꦝꦸꦁꦱꦫꦶ",
+        "purwodadi": "ꦥꦸꦂꦮꦢꦢꦶ",
+        "putat": "ꦥꦸꦠꦠ꧀",
+        "rejosari": "ꦉꦗꦱꦫꦶ",
+        "rongkop": "ꦫꦺꦴꦁꦏꦺꦴꦥ꧀",
+        "sodo": "ꦱꦢ",
+        "sada": "ꦱꦢ",
+        "salam": "ꦱꦭꦩ꧀",
+        "sampang": "ꦱꦩ꧀ꦥꦁ",
+        "saptosari": "ꦱꦥ꧀ꦠꦱꦫꦶ",
+        "sawahan": "ꦱꦮꦃꦲꦤ꧀",
+        "selang": "ꦱꦺꦭꦁ",
+        "semanu": "ꦱꦼꦩꦤꦸ",
+        "semin": "ꦱꦼꦩꦶꦤ꧀",
+        "semoyo": "ꦱꦼꦩꦪ",
+        "semugih": "ꦱꦼꦩꦸꦒꦶꦃ",
+        "serut": "ꦱꦼꦫꦸꦠ꧀",
+        "siraman": "ꦱꦶꦫꦩ꧀ꦩꦤ꧀",
+        "songbanyu": "ꦱꦺꦴꦁꦧꦚꦸ",
+        "sumberejo": "ꦱꦸꦩ꧀ꦧꦼꦂꦉꦗ",
+        "sumbergiri": "ꦱꦸꦩ꧀ꦧꦼꦂꦒꦶꦫꦶ",
+        "sumberwungu": "ꦱꦸꦩ꧀ꦧꦼꦂꦮꦸꦔꦸ",
+        "tambakromo": "ꦠꦩ꧀ꦧꦏ꧀ꦫꦩ",
+        "tancep": "ꦠꦚ꧀ꦕꦼꦥ꧀",
+        "tanjungsari": "ꦠꦚ꧀ꦗꦸꦁꦱꦫꦶ",
+        "tegalrejo": "ꦠꦼꦒꦭ꧀ꦉꦗ",
+        "tepus": "ꦠꦼꦥꦸꦱ꧀",
+        "terbah": "ꦠꦼꦂꦧꦃ",
+        "tileng": "ꦠꦶꦊꦁ",
+        "umbulrejo": "ꦲꦸꦩ꧀ꦧꦸꦭ꧀ꦉꦗ",
+        "wareng": "ꦮꦫꦺꦁ",
+        "watugajah": "ꦮꦠꦸꦒꦗꦃ",
+        "watusigar": "ꦮꦠꦸꦱꦶꦒꦂ",
+        "wiladeg": "ꦮꦶꦭꦢꦼꦒ꧀",
+        "wonosari": "ꦮꦤꦱꦫꦶ",
+        "wunung": "ꦮꦸꦤꦸꦁ"
+      };
+
+      // Kelurahan Kota Yogyakarta
+      const KOTA_KEL = {
+        "prawirodirjan": "ꦥꦿꦮꦶꦫꦢꦶꦂꦗꦤ꧀",
+        "ngupasan": "ꦔꦸꦥꦱ꧀ꦱꦤ꧀",
+        "gedongtengen": "ꦒꦼꦣꦺꦴꦁꦠꦼꦔꦼꦤ꧀",
+        "sosromenduran": "ꦱꦱꦿꦩꦼꦤ꧀ꦢꦸꦫꦤ꧀",
+        "pringgokusuman": "ꦥꦿꦶꦁꦒꦏꦸꦱꦸꦩꦤ꧀",
+        "pakuncen": "ꦥꦏꦸꦚ꧀ꦕꦺꦤ꧀",
+        "wirobrajan": "ꦮꦶꦫꦧꦿꦗꦤ꧀",
+        "patangpuluhan": "ꦥꦠꦁꦥꦸꦭꦸꦃꦲꦤ꧀",
+        "bener": "ꦧꦼꦤꦼꦂ",
+        "kricak": "ꦏꦿꦶꦕꦏ꧀",
+        "karangwaru": "ꦏꦫꦁꦮꦫꦸ",
+        "semaki": "ꦱꦼꦩꦏꦶ",
+        "muja-muju": "ꦩꦸꦗꦩꦸꦗꦸ",
+        "muja muju": "ꦩꦸꦗꦩꦸꦗꦸ",
+        "warungboto": "ꦮꦫꦸꦁꦧꦠ",
+        "pandeyan": "ꦥꦤ꧀ꦢꦺꦪꦤ꧀",
+        "sorosutan": "ꦱꦫꦱꦸꦠꦤ꧀",
+        "mantrijeron": "ꦩꦤ꧀ꦠꦿꦶꦗꦼꦫꦺꦴꦤ꧀",
+        "suryodiningratan": "ꦱꦸꦂꦪꦢꦶꦤꦶꦁꦔꦿꦠ꧀ꦠꦤ꧀",
+        "gedongkiwa": "ꦒꦼꦣꦺꦴꦁꦏꦶꦮ",
+        "kadipaten": "ꦏꦢꦶꦥꦠꦺꦤ꧀",
+        "patehan": "ꦥꦠꦺꦃꦲꦤ꧀",
+        "panembahan": "ꦥꦤꦼꦩ꧀ꦧꦃꦲꦤ꧀",
+        "wirogunan": "ꦮꦶꦫꦒꦸꦤꦤ꧀",
+        "keparakan": "ꦏꦥꦫꦏ꧀ꦏꦤ꧀",
+        "brontokusuman": "ꦧꦿꦺꦴꦤ꧀ꦠꦏꦸꦱꦸꦩꦤ꧀",
+        "ngampilan": "ꦔꦩ꧀ꦥꦶꦭ꧀ꦭꦤ꧀",
+        "notoprajan": "ꦤꦠꦥꦿꦗꦤ꧀",
+        "gunungketur": "ꦒꦸꦤꦸꦁꦏꦼꦠꦸꦂ",
+        "purwokinanti": "ꦥꦸꦂꦮꦏꦶꦤꦤ꧀ꦛꦶ",
+        "gondokusuman": "ꦒꦺꦴꦤ꧀ꦢꦏꦸꦱꦸꦩꦤ꧀",
+        "baciro": "ꦧꦕꦶꦫ",
+        "demangan": "ꦢꦼꦩꦁꦔꦤ꧀",
+        "kotabaru": "ꦏꦺꦴꦠꦧꦫꦸ",
+        "klitren": "\u200Cꦏ꧀ꦭꦶꦠꦿꦺꦤ꧀",
+        "terban": "ꦠꦼꦂꦧꦤ꧀",
+        "bumijo": "ꦧꦸꦩꦶꦗ",
+        "gowongan": "ꦒꦺꦴꦮꦺꦴꦁꦔꦤ꧀",
+        "cokrodiningratan": "ꦕꦏꦿꦢꦶꦤꦶꦁꦔꦿꦠ꧀ꦠꦤ꧀",
+        "tegalpanggung": "ꦠꦼꦒꦭ꧀ꦥꦁꦒꦸꦁ",
+        "suryatmajan": "ꦱꦸꦂꦪꦠ꧀ꦩꦗꦤ꧀",
+        "bausasran": "ꦧꦲꦸꦱꦱꦿꦤ꧀",
+        "rejowinangun": "ꦉꦗꦮꦶꦤꦔꦸꦤ꧀",
+        "prenggan": "ꦥꦽꦁꦒꦤ꧀",
+        "purbayan": "ꦥꦸꦂꦧꦪꦤ꧀"
+      };
+
+      // Daftarkan Kalurahan (mandiri + awalan kalurahan)
+      [SLEMAN_KAL, BANTUL_KAL, KP_KAL, GK_KAL].forEach((map) => {
+        Object.entries(map).forEach(([nama, jawa]) => {
+          TOPONIMI_REF[nama] = jawa;
+          TOPONIMI_REF[`kalurahan ${nama}`] = `ꦏꦭꦸꦫꦃꦲꦤ꧀${jawa}`;
+        });
+      });
+
+      // Daftarkan Kelurahan Kota Yogyakarta (mandiri + awalan kelurahan)
+      Object.entries(KOTA_KEL).forEach(([nama, jawa]) => {
+        TOPONIMI_REF[nama] = jawa;
+        TOPONIMI_REF[`kelurahan ${nama}`] = `ꦏꦼꦭꦸꦫꦃꦲꦤ꧀${jawa}`;
+      });
+
+      /* =========================================================================
+         3. MESIN KONVERSI PRAJA-KINTAKA
+         ========================================================================= */
+      function normalizeOpenOVowels(teks) {
+        const numberCue = /\b(siji|telu|papat|lima|enem|pitu|wolu|sanga|sepuluh|wong|jam|dina|sasi|taun|ping|nomer|nomor|kaping|\d+)\b/i;
+        const animalCue = /\b(kewan|kecoak|mabur|obat|jedhing|kamar|mandi|serangga|got|selokan)\b/i;
+
+        return teks.replace(/\bloro\b/gi, () => (numberCue.test(teks) ? "@@LORO_NUM@@" : "ꦭꦫ"))
+                   .replace(/\bcoro\b/gi, () => (animalCue.test(teks) ? "@@CORO_ANIMAL@@" : "ꦕꦫ"));
+      }
+
+      function konversiPRAJAKintaka(teks) {
+        if (!teks || !teks.trim()) return "";
+        let kerja = teks.toLowerCase().replace(/\s+/g, " ").trim();
+        kerja = normalizeOpenOVowels(kerja);
+
+        const merged = { ...TOPONIMI_REF, ...KHUSUS_REF };
+        const keys = Object.keys(merged).sort((a, b) => b.length - a.length);
+
+        const tokenMap = new Map();
+        let idx = 0;
+
+        for (const kunci of keys) {
+          const escaped = kunci.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s+");
+          const pola = new RegExp(`\\b${escaped}\\b`, "gi");
+          kerja = kerja.replace(pola, () => {
+            const token = `@@PK${idx++}@@`;
+            tokenMap.set(token, merged[kunci]);
+            return token;
+          });
+        }
+
+        let hasil = kerja.replace(/\s+/g, "");
+        hasil = hasil.split("@@LORO_NUM@@").join("ꦭꦺꦴꦫꦺꦴ");
+        hasil = hasil.split("@@CORO_ANIMAL@@").join("ꦕꦺꦴꦫꦺꦴ");
+
+        for (const [token, nilai] of tokenMap.entries()) {
+          hasil = hasil.split(token).join(nilai);
+        }
+
+        // Normalisasi pasangan ꦣ -> pasangan ꦝ
+        hasil = hasil.replace(/꧀ꦣ/g, "꧀ꦝ");
+        return hasil;
+      }
+
+      /* =========================================================================
+         4. UI KONVERTER
+         ========================================================================= */
+      const latinInput = document.getElementById("latinInput");
+      const charCount = document.getElementById("charCount");
+      const jawaOutput = document.getElementById("jawaOutput");
+      const clearBtn = document.getElementById("clearBtn");
+      const copyBtn = document.getElementById("copyBtn");
+      const toastEl = document.getElementById("toast");
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        setTimeout(() => toastEl.classList.remove("show"), 2000);
+      }
+
+      latinInput.addEventListener("input", () => {
+        charCount.textContent = `${latinInput.value.length} karakter`;
+        jawaOutput.textContent = konversiPRAJAKintaka(latinInput.value);
+      });
+
+      clearBtn.addEventListener("click", () => {
+        latinInput.value = "";
+        charCount.textContent = "0 karakter";
+        jawaOutput.textContent = "";
+        latinInput.focus();
+      });
+
+      copyBtn.addEventListener("click", () => {
+        const text = jawaOutput.textContent.trim();
+        if (!text) {
+          showToast("Belum ada aksara Jawa untuk disalin.");
+          return;
+        }
+        const temp = document.createElement("textarea");
+        temp.value = text;
+        temp.style.position = "fixed";
+        temp.style.left = "-9999px";
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand("copy");
+          showToast("Aksara Jawa berhasil disalin!");
+        } catch (err) {
+          showToast("Gagal menyalin teks.");
+        }
+        document.body.removeChild(temp);
+      });
+
+      /* =========================================================================
+         5. LANDING PAGE, LOGIN ADMIN ("wongsayuk"), & DASHBOARD SUNTING KAMUS
+         ========================================================================= */
+      const ADMIN_PASS = "wongsayuk";
+      const STORAGE_KEY = "praja_kintaka_admin_overrides_v1";
+
+      const landingView = document.getElementById("landingView");
+      const appView = document.getElementById("appView");
+      const adminView = document.getElementById("adminView");
+
+      const enterAppBtn = document.getElementById("enterAppBtn");
+      const openAdminBtn = document.getElementById("openAdminBtn");
+      const backToLandingBtn = document.getElementById("backToLandingBtn");
+      const appToAdminBtn = document.getElementById("appToAdminBtn");
+      const adminToAppBtn = document.getElementById("adminToAppBtn");
+      const logoutBtn = document.getElementById("logoutBtn");
+
+      const adminLoginModal = document.getElementById("adminLoginModal");
+      const adminLoginForm = document.getElementById("adminLoginForm");
+      const adminPasswordInput = document.getElementById("adminPasswordInput");
+      const adminLoginError = document.getElementById("adminLoginError");
+      const closeAdminModalBtn = document.getElementById("closeAdminModalBtn");
+
+      const statToponimi = document.getElementById("statToponimi");
+      const statKhusus = document.getElementById("statKhusus");
+      const statCustom = document.getElementById("statCustom");
+      const tableCountLabel = document.getElementById("tableCountLabel");
+
+      const adminEntryForm = document.getElementById("adminEntryForm");
+      const formModeTitle = document.getElementById("formModeTitle");
+      const adminLatinInput = document.getElementById("adminLatinInput");
+      const adminJawaInput = document.getElementById("adminJawaInput");
+      const saveEntryBtn = document.getElementById("saveEntryBtn");
+      const cancelEditBtn = document.getElementById("cancelEditBtn");
+      const adminSearchInput = document.getElementById("adminSearchInput");
+      const resetAdminOverridesBtn = document.getElementById("resetAdminOverridesBtn");
+      const adminTableBody = document.getElementById("adminTableBody");
+
+      let isAdminLoggedIn = false;
+      let editingOriginalKey = null;
+
+      function loadAdminOverrides() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return {};
+          const parsed = JSON.parse(raw);
+          return parsed && typeof parsed === "object" ? parsed : {};
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveAdminOverrides(overrides) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(overrides));
+        } catch (e) {
+          showToast("Gagal menyimpan ke penyimpanan lokal.");
+        }
+      }
+
+      const adminOverrides = loadAdminOverrides();
+      Object.entries(adminOverrides).forEach(([k, v]) => {
+        if (v === null) {
+          delete TOPONIMI_REF[k];
+          delete KHUSUS_REF[k];
+        } else {
+          TOPONIMI_REF[k] = v;
+        }
+      });
+
+      // Sinkronisasi real-time dari Firebase Firestore (Cloud)
+      setTimeout(() => {
+        if (window.PKCloud && typeof window.PKCloud.subscribe === "function") {
+          window.PKCloud.subscribe((cloudMap) => {
+            Object.entries(cloudMap).forEach(([k, v]) => {
+              if (v === null) {
+                delete TOPONIMI_REF[k];
+                delete KHUSUS_REF[k];
+              } else {
+                if (Object.prototype.hasOwnProperty.call(KHUSUS_REF, k)) {
+                  KHUSUS_REF[k] = v;
+                } else {
+                  TOPONIMI_REF[k] = v;
+                }
+              }
+              adminOverrides[k] = v;
+            });
+            saveAdminOverrides(adminOverrides);
+            if (!adminView.classList.contains("hidden-view")) {
+              renderAdminTable();
+            }
+            if (latinInput.value.trim()) {
+              jawaOutput.textContent = konversiPRAJAKintaka(latinInput.value);
+            }
+          });
+        }
+      }, 300);
+
+      function showView(name) {
+        landingView.classList.add("hidden-view");
+        appView.classList.add("hidden-view");
+        adminView.classList.add("hidden-view");
+        if (name === "landing") landingView.classList.remove("hidden-view");
+        else if (name === "app") {
+          appView.classList.remove("hidden-view");
+          latinInput.focus();
+        } else if (name === "admin") {
+          adminView.classList.remove("hidden-view");
+          renderAdminTable();
+        }
+      }
+
+      function openAdminModal() {
+        if (isAdminLoggedIn) {
+          showView("admin");
+          return;
+        }
+        adminPasswordInput.value = "";
+        adminLoginError.textContent = "";
+        adminLoginModal.classList.remove("hidden-view");
+        setTimeout(() => adminPasswordInput.focus(), 50);
+      }
+
+      function closeAdminModal() {
+        adminLoginModal.classList.add("hidden-view");
+      }
+
+      enterAppBtn.addEventListener("click", () => showView("app"));
+      backToLandingBtn.addEventListener("click", () => showView("landing"));
+      openAdminBtn.addEventListener("click", openAdminModal);
+      appToAdminBtn.addEventListener("click", openAdminModal);
+      adminToAppBtn.addEventListener("click", () => {
+        jawaOutput.textContent = konversiPRAJAKintaka(latinInput.value);
+        showView("app");
+      });
+      closeAdminModalBtn.addEventListener("click", closeAdminModal);
+
+      adminLoginModal.addEventListener("click", (e) => {
+        if (e.target === adminLoginModal) closeAdminModal();
+      });
+
+      adminLoginForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (adminPasswordInput.value === ADMIN_PASS) {
+          isAdminLoggedIn = true;
+          closeAdminModal();
+          showView("admin");
+          showToast("Selamat datang di Dashboard Admin!");
+        } else {
+          adminLoginError.textContent = "Kata sandi salah. Silakan coba lagi.";
+          adminPasswordInput.select();
+        }
+      });
+
+      logoutBtn.addEventListener("click", () => {
+        isAdminLoggedIn = false;
+        resetEditForm();
+        showView("landing");
+        showToast("Berhasil logout dari Dashboard Admin.");
+      });
+
+      function resetEditForm() {
+        editingOriginalKey = null;
+        adminEntryForm.reset();
+        formModeTitle.textContent = "Tambah / Sunting Entri Rujukan";
+        saveEntryBtn.textContent = "Simpan";
+        cancelEditBtn.classList.add("hidden-view");
+      }
+
+      cancelEditBtn.addEventListener("click", resetEditForm);
+
+      function renderAdminTable() {
+        const merged = { ...TOPONIMI_REF, ...KHUSUS_REF };
+        const allKeys = Object.keys(merged).sort((a, b) => a.localeCompare(b, "id"));
+        const q = adminSearchInput.value.trim().toLowerCase();
+
+        const filtered = q
+          ? allKeys.filter((k) => k.toLowerCase().includes(q) || merged[k].includes(q))
+          : allKeys;
+
+        statToponimi.textContent = Object.keys(TOPONIMI_REF).length;
+        statKhusus.textContent = Object.keys(KHUSUS_REF).length;
+        statCustom.textContent = Object.keys(adminOverrides).length;
+        tableCountLabel.textContent = `${filtered.length} entri`;
+
+        adminTableBody.innerHTML = "";
+        const limit = 150;
+        filtered.slice(0, limit).forEach((key) => {
+          const tr = document.createElement("tr");
+
+          const tdLatin = document.createElement("td");
+          tdLatin.textContent = key;
+
+          const tdJawa = document.createElement("td");
+          tdJawa.className = "jawa-cell";
+          tdJawa.textContent = merged[key];
+
+          const tdAction = document.createElement("td");
+          const actionWrap = document.createElement("div");
+          actionWrap.className = "row-actions";
+
+          const editBtn = document.createElement("button");
+          editBtn.type = "button";
+          editBtn.className = "btn-sm";
+          editBtn.textContent = "Sunting";
+          editBtn.addEventListener("click", () => {
+            editingOriginalKey = key;
+            adminLatinInput.value = key;
+            adminJawaInput.value = merged[key];
+            formModeTitle.textContent = `Sunting: ${key}`;
+            saveEntryBtn.textContent = "Perbarui";
+            cancelEditBtn.classList.remove("hidden-view");
+            adminLatinInput.focus();
+          });
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn-sm delete";
+          delBtn.textContent = "Hapus";
+          delBtn.addEventListener("click", () => {
+            delete TOPONIMI_REF[key];
+            delete KHUSUS_REF[key];
+            adminOverrides[key] = null;
+            saveAdminOverrides(adminOverrides);
+            if (window.PKCloud && typeof window.PKCloud.saveEntry === "function") {
+              window.PKCloud.saveEntry(key, null).catch(() => {});
+            }
+            if (editingOriginalKey === key) resetEditForm();
+            renderAdminTable();
+            showToast(`Entri "${key}" dihapus.`);
+          });
+
+          actionWrap.appendChild(editBtn);
+          actionWrap.appendChild(delBtn);
+          tdAction.appendChild(actionWrap);
+
+          tr.appendChild(tdLatin);
+          tr.appendChild(tdJawa);
+          tr.appendChild(tdAction);
+          adminTableBody.appendChild(tr);
+        });
+      }
+
+      adminSearchInput.addEventListener("input", renderAdminTable);
+
+      adminEntryForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const key = adminLatinInput.value.trim().toLowerCase().replace(/\s+/g, " ");
+        const val = adminJawaInput.value.trim();
+        if (!key || !val) return;
+
+        if (editingOriginalKey && editingOriginalKey !== key) {
+          delete TOPONIMI_REF[editingOriginalKey];
+          delete KHUSUS_REF[editingOriginalKey];
+          adminOverrides[editingOriginalKey] = null;
+          if (window.PKCloud && typeof window.PKCloud.saveEntry === "function") {
+            window.PKCloud.saveEntry(editingOriginalKey, null).catch(() => {});
+          }
+        }
+
+        if (Object.prototype.hasOwnProperty.call(KHUSUS_REF, key)) {
+          KHUSUS_REF[key] = val;
+        } else {
+          TOPONIMI_REF[key] = val;
+        }
+        adminOverrides[key] = val;
+        saveAdminOverrides(adminOverrides);
+        if (window.PKCloud && typeof window.PKCloud.saveEntry === "function") {
+          window.PKCloud.saveEntry(key, val)
+            .then(() => showToast(`Entri "${key}" tersimpan online!`))
+            .catch(() => showToast(`Entri "${key}" tersimpan lokal.`));
+        } else {
+          showToast(`Entri "${key}" berhasil disimpan.`);
+        }
+        resetEditForm();
+        renderAdminTable();
+      });
+
+      resetAdminOverridesBtn.addEventListener("click", () => {
+        localStorage.removeItem(STORAGE_KEY);
+        showToast("Suntingan direset. Memuat ulang...");
+        setTimeout(() => location.reload(), 600);
+      });
+    })();
+  </script>
+</body>
+</html>
