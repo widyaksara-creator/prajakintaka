@@ -2,9 +2,22 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>PRAJA-KINTAKA — Konverter Aksara Jawa Tata Naskah Dinas DIY</title>
   <style>
+    /* Sesuaikan path font NYK Ngayogyan New di repo GitHub Anda */
+    @font-face {
+      font-family: "nyk Ngayogyan New";
+      src:
+        local("nyk Ngayogyan New"),
+        local("NYK Ngayogyan New"),
+        url("./fonts/NykNgayogyanNew.woff2") format("woff2"),
+        url("./fonts/NykNgayogyanNew.ttf") format("truetype");
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+
     :root {
       --kraton-green: #1f5c3a;
       --kraton-green-dark: #154329;
@@ -113,6 +126,7 @@
     main {
       flex: 1;
       padding: 24px 18px 42px;
+      scroll-padding-bottom: 40vh;
     }
 
     .card {
@@ -236,11 +250,15 @@
 
     .output-box {
       min-height: 112px;
-      font-family: "nyk Ngayogyan New", "nyk Ngayogyan New Italic", "Nyk_Ngayogyan", "Noto Sans Javanese", serif;
-      font-size: 2.1rem;
-      line-height: 1.9;
+      font-family: "nyk Ngayogyan New", "NYK Ngayogyan New", "Nyk_Ngayogyan", "Noto Sans Javanese", serif;
+      font-size: clamp(1.75rem, 5.5vw, 2.35rem);
+      line-height: 2.35;
+      padding: 8px 4px 18px;
       color: var(--kraton-green-dark);
+      white-space: pre-wrap;
       word-break: break-word;
+      overflow-x: auto;
+      font-variant-ligatures: normal;
     }
 
     .actions {
@@ -1608,6 +1626,70 @@
       /* =========================================================================
          3. MESIN KONVERSI PRAJA-KINTAKA
          ========================================================================= */
+      const JAWA_U = {
+        HA: "\uA9B2", NA: "\uA9A4", CA: "\uA995", RA: "\uA9AB", KA: "\uA98F",
+        DA: "\uA9A2", TA: "\uA9A0", SA: "\uA9B1", WA: "\uA9AE", LA: "\uA9AD",
+        PA: "\uA9A5", DHA: "\uA99D", JA: "\uA997", YA: "\uA9AA", NYA: "\uA99A",
+        MA: "\uA9A9", GA: "\uA992", BA: "\uA9A7", THA: "\uA99B", NGA: "\uA994",
+        WULU: "\uA9B6", SUKU: "\uA9B8", TALING: "\uA9BA", PEPET: "\uA9BC",
+        TARUNG: "\uA9B4", LAYAR: "\uA982", WIGNYAN: "\uA983", CECAK: "\uA981",
+        PANGKON: "\uA9C0", ZWJ: "\u200D"
+      };
+
+      const MAP_KONSONAN = [
+        ["ny", JAWA_U.NYA], ["ng", JAWA_U.NGA], ["dh", JAWA_U.DHA], ["th", JAWA_U.THA],
+        ["b", JAWA_U.BA], ["c", JAWA_U.CA], ["d", JAWA_U.DA], ["f", JAWA_U.PA], ["g", JAWA_U.GA],
+        ["h", JAWA_U.HA], ["j", JAWA_U.JA], ["k", JAWA_U.KA], ["l", JAWA_U.LA], ["m", JAWA_U.MA],
+        ["n", JAWA_U.NA], ["p", JAWA_U.PA], ["q", JAWA_U.KA], ["r", JAWA_U.RA], ["s", JAWA_U.SA],
+        ["t", JAWA_U.TA], ["v", JAWA_U.WA], ["w", JAWA_U.WA], ["x", JAWA_U.KA + JAWA_U.PANGKON + JAWA_U.SA],
+        ["y", JAWA_U.YA], ["z", JAWA_U.JA]
+      ];
+
+      function transliterasiFonetisDasar(teks) {
+        const s = String(teks || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+        let out = "";
+        let i = 0;
+        while (i < s.length) {
+          if (/[0-9]/.test(s[i])) {
+            out += String.fromCharCode(0xA9D0 + Number(s[i]));
+            i += 1;
+            continue;
+          }
+          let konsonan = "";
+          let panjang = 0;
+          for (const [k, glif] of MAP_KONSONAN) {
+            if (s.startsWith(k, i) && k.length > panjang) {
+              konsonan = glif;
+              panjang = k.length;
+            }
+          }
+          if (panjang > 0) {
+            i += panjang;
+            const vokal = s[i] || "";
+            if (vokal === "a") { out += konsonan; i += 1; }
+            else if (vokal === "i") { out += konsonan + JAWA_U.WULU; i += 1; }
+            else if (vokal === "u") { out += konsonan + JAWA_U.SUKU; i += 1; }
+            else if (vokal === "e") { out += konsonan + JAWA_U.PEPET; i += 1; }
+            else if (vokal === "o") { out += JAWA_U.TALING + konsonan + JAWA_U.TARUNG; i += 1; }
+            else {
+              if (konsonan === JAWA_U.RA) out += JAWA_U.LAYAR;
+              else if (konsonan === JAWA_U.NGA) out += JAWA_U.CECAK;
+              else if (konsonan === JAWA_U.HA) out += JAWA_U.WIGNYAN;
+              else out += konsonan + JAWA_U.PANGKON;
+            }
+          } else {
+            const v = s[i];
+            if (v === "a") out += JAWA_U.HA;
+            else if (v === "i") out += JAWA_U.HA + JAWA_U.WULU;
+            else if (v === "u") out += JAWA_U.HA + JAWA_U.SUKU;
+            else if (v === "e") out += JAWA_U.HA + JAWA_U.PEPET;
+            else if (v === "o") out += JAWA_U.TALING + JAWA_U.HA + JAWA_U.TARUNG;
+            i += 1;
+          }
+        }
+        return out;
+      }
+
       function normalizeOpenOVowels(teks) {
         const numberCue = /\b(siji|telu|papat|lima|enem|pitu|wolu|sanga|sepuluh|wong|jam|dina|sasi|taun|ping|nomer|nomor|kaping|\d+)\b/i;
         const animalCue = /\b(kewan|kecoak|mabur|obat|jedhing|kamar|mandi|serangga|got|selokan)\b/i;
@@ -1645,8 +1727,12 @@
           hasil = hasil.split(token).join(nilai);
         }
 
-        // Normalisasi pasangan ꦣ -> pasangan ꦝ
+        // Fallback transliterasi fonetis untuk sisa huruf Latin di luar kamus
+        hasil = hasil.replace(/[a-z0-9]+/gi, (seg) => transliterasiFonetisDasar(seg));
+
+        // Normalisasi pasangan ꦣ -> pasangan ꦝ & jaga pasangan NYA di WebKit/iOS
         hasil = hasil.replace(/꧀ꦣ/g, "꧀ꦝ");
+        hasil = hasil.replace(new RegExp(JAWA_U.PANGKON + JAWA_U.NYA, "g"), JAWA_U.PANGKON + JAWA_U.ZWJ + JAWA_U.NYA);
         return hasil;
       }
 
