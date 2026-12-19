@@ -71,23 +71,27 @@
     }
 
     .emblem {
-      width: 52px;
-      height: 52px;
+      width: 56px;
+      height: 56px;
       border-radius: 14px;
       border: 2px solid var(--kraton-gold);
-      background: rgba(255, 255, 255, 0.94);
-      padding: 4px;
-      display: grid;
-      place-items: center;
+      background: rgba(255, 255, 255, 0.96);
+      padding: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
       overflow: hidden;
     }
 
     .emblem img,
     .landing-emblem img {
-      width: 100%;
-      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
       object-fit: contain;
+      object-position: center;
       display: block;
     }
 
@@ -392,15 +396,16 @@
     }
 
     .landing-emblem {
-      width: 96px;
-      height: 96px;
+      width: 104px;
+      height: 104px;
       margin: 0 auto 20px;
       border-radius: 22px;
       border: 2.5px solid var(--kraton-gold);
-      background: rgba(255, 255, 255, 0.95);
-      padding: 6px;
-      display: grid;
-      place-items: center;
+      background: rgba(255, 255, 255, 0.96);
+      padding: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       overflow: hidden;
       box-shadow: 0 8px 24px rgba(0, 0, 0, 0.18);
     }
@@ -678,10 +683,21 @@
     <div class="landing-card">
       <div class="landing-emblem" aria-hidden="true">
         <img
-          src="./LOGO%20PEMDA_2.png"
+          src="https://upload.wikimedia.org/wikipedia/commons/b/b8/Coat_of_arms_of_Yogyakarta.svg"
           alt="Logo Pemda DIY"
-          onerror="this.onerror=null;this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Coat_of_arms_of_Yogyakarta.svg/240px-Coat_of_arms_of_Yogyakarta.svg.png';"
+          referrerpolicy="no-referrer"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='block';"
         />
+        <svg style="display:none;width:100%;height:100%;" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="60" cy="60" r="54" fill="#c81e1e" stroke="#154329" stroke-width="4"/>
+          <path d="M60 8 L64 20 L76 20 L66 27 L70 39 L60 32 L50 39 L54 27 L44 20 L56 20 Z" fill="#d4b14b"/>
+          <path d="M26 70 C24 44, 42 36, 48 56 C40 54, 34 62, 34 76 Z" fill="#d4b14b"/>
+          <path d="M94 70 C96 44, 78 36, 72 56 C80 54, 86 62, 86 76 Z" fill="#d4b14b"/>
+          <rect x="55" y="42" width="10" height="44" rx="2" fill="#ffffff"/>
+          <polygon points="60,28 53,42 67,42" fill="#d4b14b"/>
+          <rect x="44" y="86" width="32" height="10" rx="2" fill="#d4b14b"/>
+          <text x="60" y="109" text-anchor="middle" font-family="serif" font-size="10" font-weight="bold" fill="#1f2923">YOGYAKARTA</text>
+        </svg>
       </div>
       <div class="landing-jawa">ꦥꦿꦗꦏꦶꦤ꧀ꦠꦏ</div>
       <h1 class="landing-title">PRAJA-KINTAKA</h1>
@@ -704,17 +720,27 @@
         <div class="hero-row">
           <div class="emblem" aria-hidden="true">
             <img
-              src="./LOGO%20PEMDA_2.png"
+              src="https://upload.wikimedia.org/wikipedia/commons/b/b8/Coat_of_arms_of_Yogyakarta.svg"
               alt="Logo Pemda DIY"
-              onerror="this.onerror=null;this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Coat_of_arms_of_Yogyakarta.svg/240px-Coat_of_arms_of_Yogyakarta.svg.png';"
+              referrerpolicy="no-referrer"
+              onerror="this.style.display='none';this.nextElementSibling.style.display='block';"
             />
+            <svg style="display:none;width:100%;height:100%;" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="60" cy="60" r="54" fill="#c81e1e" stroke="#154329" stroke-width="4"/>
+              <path d="M60 8 L64 20 L76 20 L66 27 L70 39 L60 32 L50 39 L54 27 L44 20 L56 20 Z" fill="#d4b14b"/>
+              <path d="M26 70 C24 44, 42 36, 48 56 C40 54, 34 62, 34 76 Z" fill="#d4b14b"/>
+              <path d="M94 70 C96 44, 78 36, 72 56 C80 54, 86 62, 86 76 Z" fill="#d4b14b"/>
+              <rect x="55" y="42" width="10" height="44" rx="2" fill="#ffffff"/>
+              <polygon points="60,28 53,42 67,42" fill="#d4b14b"/>
+              <rect x="44" y="86" width="32" height="10" rx="2" fill="#d4b14b"/>
+            </svg>
           </div>
           <div>
             <div class="title-line">
-              <h1>ꦥꦿꦗꦏꦶꦤ꧀ꦠꦏ (PRAJA-KINTAKA)</h1>
+              <h1>PRAJA-KINTAKA</h1>
               <span class="badge-pergub">PERGUB DIY NO. 62/2024</span>
             </div>
-            <p class="subtitle">Kelola &amp; sunting kamus rujukan Aksara Jawa DIY (tersimpan otomatis online di Cloud Firestore).</p>
+            <p class="subtitle">Konverter Aksara Jawa Tata Naskah Dinas DIY</p>
           </div>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -726,51 +752,41 @@
 
     <main>
       <div class="wrap">
-        <section class="card" aria-label="Input Teks Latin">
+        <section class="card">
           <div class="card-head">
-            <span class="card-head-left">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <path d="M12 20h9" />
-                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
-              </svg>
-              Alih Aksara Latin ke Aksara Jawa
-            </span>
-            <span class="rule-tag">Scriptio Continua • Non-Murda</span>
+            <span class="card-head-left">Konverter Latin ke Aksara Jawa Unicode</span>
+            <span class="rule-tag">Fonta: nyk Ngayogyan New</span>
           </div>
           <div class="card-body">
             <div class="label-row">
-              <label for="latinInput">Teks Latin (Nama Instansi / Kalurahan / Kapanewon)</label>
+              <label for="latinInput">Teks Latin</label>
               <span id="charCount" class="char-count">0 karakter</span>
             </div>
             <textarea
               id="latinInput"
-              placeholder="Ketik nama perangkat daerah, jabatan, atau toponimi DIY..."
+              placeholder="Ketik teks Latin di sini... contoh: Kepala Dinas Pariwisata Daerah Istimewa Yogyakarta"
             ></textarea>
-          </div>
-        </section>
 
-        <div class="arrow-divider" aria-hidden="true">
-          <div class="arrow-circle">↓</div>
-        </div>
+            <div class="arrow-divider" aria-hidden="true">
+              <div class="arrow-circle">↓</div>
+            </div>
 
-        <section class="output-card" aria-label="Hasil Aksara Jawa">
-          <div class="output-badge">HASIL AKSARA JAWA UNICODE • NYK NGAYOGYAN NEW</div>
-          <div id="jawaOutput" class="output-box" lang="jv" aria-live="polite"></div>
-          <div class="actions">
-            <button type="button" class="btn-clear" id="clearBtn">Bersihkan</button>
-            <button type="button" id="copyBtn">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-              </svg>
-              Salin Aksara
-            </button>
+            <div class="output-card" aria-live="polite">
+              <div class="output-badge">HASIL AKSARA JAWA UNICODE • NYK NGAYOGYAN NEW</div>
+              <div id="jawaOutput" class="output-box"></div>
+              <div class="actions">
+                <button type="button" id="clearBtn" class="btn-clear">Bersihkan</button>
+                <button type="button" id="copyBtn">Salin Aksara</button>
+              </div>
+            </div>
           </div>
         </section>
       </div>
     </main>
 
-    <footer>PRAJA-KINTAKA • Tata Naskah Dinas DIY • Seksi Bahasa dan Sastra Dinas Kebudayaan (Kundha Kabudayan) DIY</footer>
+    <footer>
+      PRAJA-KINTAKA • Tata Naskah Dinas DIY • Seksi Bahasa dan Sastra Dinas Kebudayaan (Kundha Kabudayan) DIY
+    </footer>
   </div>
 
   <!-- HALAMAN 3: DASHBOARD ADMIN -->
@@ -779,9 +795,20 @@
       <div class="wrap topbar-inner">
         <div class="hero-row">
           <div class="emblem" aria-hidden="true">
-            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#f3e5ab" stroke-width="2">
-              <path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z" />
-              <path d="M9 12l2 2 4-4" />
+            <img
+              src="https://upload.wikimedia.org/wikipedia/commons/b/b8/Coat_of_arms_of_Yogyakarta.svg"
+              alt="Logo Pemda DIY"
+              referrerpolicy="no-referrer"
+              onerror="this.style.display='none';this.nextElementSibling.style.display='block';"
+            />
+            <svg style="display:none;width:100%;height:100%;" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="60" cy="60" r="54" fill="#c81e1e" stroke="#154329" stroke-width="4"/>
+              <path d="M60 8 L64 20 L76 20 L66 27 L70 39 L60 32 L50 39 L54 27 L44 20 L56 20 Z" fill="#d4b14b"/>
+              <path d="M26 70 C24 44, 42 36, 48 56 C40 54, 34 62, 34 76 Z" fill="#d4b14b"/>
+              <path d="M94 70 C96 44, 78 36, 72 56 C80 54, 86 62, 86 76 Z" fill="#d4b14b"/>
+              <rect x="55" y="42" width="10" height="44" rx="2" fill="#ffffff"/>
+              <polygon points="60,28 53,42 67,42" fill="#d4b14b"/>
+              <rect x="44" y="86" width="32" height="10" rx="2" fill="#d4b14b"/>
             </svg>
           </div>
           <div>
