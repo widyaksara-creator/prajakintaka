@@ -1766,6 +1766,8 @@
 
         // Normalisasi pasangan ꦣ -> pasangan ꦝ & jaga pasangan NYA di WebKit/iOS
         hasil = hasil.replace(/꧀ꦣ/g, "꧀ꦝ");
+        // Pastikan tidak ada ZWNJ (\u200C) yang memutus pasangan pada "sentolo"
+        hasil = hasil.replace(/ꦱꦼꦤ꧀\u200Cꦠꦺꦴꦭꦺꦴ/g, "ꦱꦼꦤ꧀ꦠꦺꦴꦭꦺꦴ");
         hasil = hasil.replace(new RegExp(JAWA_U.PANGKON + JAWA_U.NYA, "g"), JAWA_U.PANGKON + JAWA_U.ZWJ + JAWA_U.NYA);
         return hasil;
       }
