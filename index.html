@@ -1677,8 +1677,12 @@
         let i = 0;
         while (i < s.length) {
           if (/[0-9]/.test(s[i])) {
-            out += String.fromCharCode(0xA9D0 + Number(s[i]));
-            i += 1;
+            let numStr = "";
+            while (i < s.length && /[0-9]/.test(s[i])) {
+              numStr += String.fromCharCode(0xA9D0 + Number(s[i]));
+              i += 1;
+            }
+            out += "\uA9C7" + numStr + "\uA9C7";
             continue;
           }
           let konsonan = "";
@@ -1746,15 +1750,19 @@
         }
 
         let hasil = kerja.replace(/\s+/g, "");
-        hasil = hasil.split("@@LORO_NUM@@").join("ꦭꦺꦴꦫꦺꦴ");
-        hasil = hasil.split("@@CORO_ANIMAL@@").join("ꦕꦺꦴꦫꦺꦴ");
-
         for (const [token, nilai] of tokenMap.entries()) {
           hasil = hasil.split(token).join(nilai);
         }
 
-        // Fallback transliterasi fonetis untuk sisa huruf Latin di luar kamus
-        hasil = hasil.replace(/[a-z0-9]+/gi, (seg) => transliterasiFonetisDasar(seg));
+        // Fallback transliterasi fonetis untuk sisa huruf Latin & angka di luar kamus
+        hasil = hasil.replace(/[a-z0-9]+/gi, (seg) => {
+          if (seg === "LORO_NUM") return "ꦭꦺꦴꦫꦺꦴ";
+          if (seg === "CORO_ANIMAL") return "ꦕꦺꦴꦫꦺꦴ";
+          return transliterasiFonetisDasar(seg);
+        });
+
+        hasil = hasil.split("@@ꦭꦺꦴꦫꦺꦴ@@").join("ꦭꦺꦴꦫꦺꦴ");
+        hasil = hasil.split("@@ꦕꦺꦴꦫꦺꦴ@@").join("ꦕꦺꦴꦫꦺꦴ");
 
         // Normalisasi pasangan ꦣ -> pasangan ꦝ & jaga pasangan NYA di WebKit/iOS
         hasil = hasil.replace(/꧀ꦣ/g, "꧀ꦝ");
