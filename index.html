@@ -700,6 +700,149 @@
         font-size: 1.65rem;
       }
     }
+
+    /* BANNER CAKUPAN LAYANAN, CONTOH CEPAT, & INDIKATOR STATUS */
+    .scope-banner {
+      background: #f2f6f3;
+      border: 1px solid #cdd8d0;
+      border-left: 4px solid var(--kraton-green);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: var(--kraton-green-dark);
+      margin-bottom: 14px;
+    }
+
+    .preset-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .preset-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .preset-chip {
+      background: #f2f6f3;
+      color: var(--kraton-green-dark);
+      border: 1px solid #c5d4c9;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .preset-chip:hover {
+      background: #e1ebe4;
+      color: var(--kraton-green-dark);
+    }
+
+    .output-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .output-head .output-badge {
+      margin-bottom: 0;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    .status-badge.resmi {
+      background: #e0f2e6;
+      color: #14532d;
+      border: 1px solid #86efac;
+    }
+
+    .status-badge.fonetis {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+    }
+
+    .status-note {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      line-height: 1.45;
+      color: #92400e;
+    }
+
+    .status-note a.kbj-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-left: 6px;
+      color: var(--kraton-green-dark);
+      font-weight: 800;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    .status-note a.kbj-link:hover {
+      color: var(--kraton-green);
+    }
+
+    /* BILAH INPUT DIAKRITIK */
+    .diacritic-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      padding: 8px 12px;
+      background: #fcf9e8;
+      border: 1px solid #ead483;
+      border-radius: 10px;
+    }
+
+    .diacritic-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--kraton-green-dark);
+    }
+
+    .diacritic-btn {
+      background: #ffffff;
+      color: var(--kraton-green-dark);
+      border: 1.5px solid var(--kraton-gold);
+      border-radius: 8px;
+      padding: 4px 12px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      min-width: 36px;
+      justify-content: center;
+    }
+
+    .diacritic-btn:hover {
+      background: #f3e5ab;
+      color: var(--kraton-green-dark);
+    }
+
+    .diacritic-hint {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
   </style>
 </head>
 <body>
@@ -779,26 +922,48 @@
       <div class="wrap">
         <section class="card">
           <div class="card-head">
-            <span class="card-head-left">Konverter Latin ke Aksara Jawa Unicode</span>
+            <span class="card-head-left">Konverter OPD, UPT &amp; Toponimi DIY (Aksara Jawa Unicode)</span>
             <span class="rule-tag">Fonta: nyk Ngayogyan New</span>
           </div>
           <div class="card-body">
+            <div class="scope-banner" role="note">
+              <strong>Cakupan Layanan:</strong> Aplikasi ini dikhususkan untuk konversi
+              <strong>Tata Naskah Dinas, OPD/UPT, dan Toponimi resmi</strong>
+              (Kabupaten/Kota, Kapanewon/Kemantren, Kalurahan/Kelurahan) se-DIY sesuai Pergub DIY No. 62/2024.
+              Kata umum di luar kamus rujukan dikonversi secara fonetis dasar.
+            </div>
             <div class="label-row">
               <label for="latinInput">Teks Latin</label>
               <span id="charCount" class="char-count">0 karakter</span>
             </div>
+            <div class="diacritic-bar" role="toolbar" aria-label="Bilah input diakritik">
+              <span class="diacritic-label">Diakritik taling (ꦺ):</span>
+              <button type="button" class="diacritic-btn" data-char="è" title="Sisipkan è untuk taling (ꦺ)">è</button>
+              <button type="button" class="diacritic-btn" data-char="é" title="Sisipkan é untuk taling (ꦺ)">é</button>
+              <span class="diacritic-hint">• Gunakan <strong>e</strong> biasa untuk pepet (ꦼ). Khusus kata di luar kamus resmi DIY.</span>
+            </div>
             <textarea
               id="latinInput"
-              placeholder="Ketik teks Latin di sini... contoh: Kepala Dinas Pariwisata Daerah Istimewa Yogyakarta"
+              placeholder="Ketik nama OPD, UPT, atau Toponimi DIY... contoh: Kepala Dinas Pariwisata Daerah Istimewa Yogyakarta"
             ></textarea>
+            <div class="preset-row" aria-label="Contoh cepat">
+              <span class="preset-label">Contoh cepat:</span>
+              <button type="button" class="preset-chip" data-preset="Gubernur Daerah Istimewa Yogyakarta">Gubernur DIY</button>
+              <button type="button" class="preset-chip" data-preset="Dinas Kebudayaan">Dinas Kebudayaan</button>
+              <button type="button" class="preset-chip" data-preset="Kapanewon Sanden">Kapanewon Sanden</button>
+            </div>
 
             <div class="arrow-divider" aria-hidden="true">
               <div class="arrow-circle">↓</div>
             </div>
 
             <div class="output-card" aria-live="polite">
-              <div class="output-badge">HASIL AKSARA JAWA UNICODE • NYK NGAYOGYAN NEW</div>
+              <div class="output-head">
+                <div class="output-badge">HASIL AKSARA JAWA UNICODE • NYK NGAYOGYAN NEW</div>
+                <span id="statusBadge" class="status-badge hidden-view"></span>
+              </div>
               <div id="jawaOutput" class="output-box"></div>
+              <div id="statusNote" class="status-note hidden-view"></div>
               <div class="actions">
                 <button type="button" id="clearBtn" class="btn-clear">Bersihkan</button>
                 <button type="button" id="copyBtn">Salin Aksara</button>
@@ -1675,6 +1840,26 @@
         TOPONIMI_REF[`kelurahan ${nama}`] = `ꦏꦼꦭꦸꦫꦃꦲꦤ꧀${jawa}`;
       });
 
+      // Daftarkan Kapanewon & Kemantren dalam bentuk mandiri (tanpa awalan)
+      // agar penulisan seperti "sanden" tetap konsisten merujuk ke bentuk dalam "kapanewon sanden"
+      const AWALAN_KAPANEWON = "ꦏꦥꦤꦺꦮꦺꦴꦤ꧀";
+      const AWALAN_KEMANTREN = "ꦏꦼꦩꦤ꧀ꦠꦿꦺꦤ꧀";
+      Object.entries({ ...TOPONIMI_REF }).forEach(([kunci, jawa]) => {
+        if (kunci.startsWith("kapanewon ") && jawa.startsWith(AWALAN_KAPANEWON)) {
+          const namaMandiri = kunci.slice("kapanewon ".length).trim();
+          const jawaMandiri = jawa.slice(AWALAN_KAPANEWON.length).replace(/^\u200C+/, "");
+          if (namaMandiri && !TOPONIMI_REF[namaMandiri]) {
+            TOPONIMI_REF[namaMandiri] = jawaMandiri;
+          }
+        } else if (kunci.startsWith("kemantren ") && jawa.startsWith(AWALAN_KEMANTREN)) {
+          const namaMandiri = kunci.slice("kemantren ".length).trim();
+          const jawaMandiri = jawa.slice(AWALAN_KEMANTREN.length).replace(/^\u200C+/, "");
+          if (namaMandiri && !TOPONIMI_REF[namaMandiri]) {
+            TOPONIMI_REF[namaMandiri] = jawaMandiri;
+          }
+        }
+      });
+
       /* =========================================================================
          3. MESIN KONVERSI PRAJA-KINTAKA
          ========================================================================= */
@@ -1685,7 +1870,8 @@
         MA: "\uA9A9", GA: "\uA992", BA: "\uA9A7", THA: "\uA99B", NGA: "\uA994",
         WULU: "\uA9B6", SUKU: "\uA9B8", TALING: "\uA9BA", PEPET: "\uA9BC",
         TARUNG: "\uA9B4", LAYAR: "\uA982", WIGNYAN: "\uA983", CECAK: "\uA981",
-        PANGKON: "\uA9C0", ZWJ: "\u200D"
+        PANGKON: "\uA9C0", CAKRA: "\uA9BF", KERET: "\uA9BD", PENGKAL: "\uA9BE",
+        PA_CEREK: "\uA989", NGA_LELET: "\uA98A", ZWJ: "\u200D"
       };
 
       const MAP_KONSONAN = [
@@ -1698,7 +1884,7 @@
       ];
 
       function transliterasiFonetisDasar(teks) {
-        const s = String(teks || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+        const s = String(teks || "").toLowerCase().replace(/[^a-z0-9éè]/g, "");
         let out = "";
         let i = 0;
         while (i < s.length) {
@@ -1711,6 +1897,17 @@
             out += "\uA9C7" + numStr + "\uA9C7";
             continue;
           }
+          // Kasus khusus pa cerek (re) & nga lelet (le)
+          if (s.startsWith("re", i)) {
+            out += JAWA_U.PA_CEREK;
+            i += 2;
+            continue;
+          }
+          if (s.startsWith("le", i)) {
+            out += JAWA_U.NGA_LELET;
+            i += 2;
+            continue;
+          }
           let konsonan = "";
           let panjang = 0;
           for (const [k, glif] of MAP_KONSONAN) {
@@ -1721,13 +1918,31 @@
           }
           if (panjang > 0) {
             i += panjang;
+            // Cek sandhangan wyanjana: cakra (r), keret (re), pengkal (y)
+            let wyanjana = "";
+            if (s[i] === "r" && /[aiueoéè]/.test(s[i + 1] || "")) {
+              if (s[i + 1] === "e") {
+                out += konsonan + JAWA_U.KERET;
+                i += 2;
+                continue;
+              }
+              wyanjana = JAWA_U.CAKRA;
+              i += 1;
+            } else if (s[i] === "y" && /[aiueoéè]/.test(s[i + 1] || "")) {
+              wyanjana = JAWA_U.PENGKAL;
+              i += 1;
+            }
+
             const vokal = s[i] || "";
-            if (vokal === "a") { out += konsonan; i += 1; }
-            else if (vokal === "i") { out += konsonan + JAWA_U.WULU; i += 1; }
-            else if (vokal === "u") { out += konsonan + JAWA_U.SUKU; i += 1; }
-            else if (vokal === "e") { out += konsonan + JAWA_U.PEPET; i += 1; }
-            else if (vokal === "o") { out += JAWA_U.TALING + konsonan + JAWA_U.TARUNG; i += 1; }
-            else {
+            if (vokal === "a") { out += konsonan + wyanjana; i += 1; }
+            else if (vokal === "i") { out += konsonan + wyanjana + JAWA_U.WULU; i += 1; }
+            else if (vokal === "u") { out += konsonan + wyanjana + JAWA_U.SUKU; i += 1; }
+            else if (vokal === "é" || vokal === "è") { out += konsonan + wyanjana + JAWA_U.TALING; i += 1; }
+            else if (vokal === "e") { out += konsonan + wyanjana + JAWA_U.PEPET; i += 1; }
+            else if (vokal === "o") { out += JAWA_U.TALING + konsonan + wyanjana + JAWA_U.TARUNG; i += 1; }
+            else if (wyanjana) {
+              out += konsonan + wyanjana;
+            } else {
               if (konsonan === JAWA_U.RA) out += JAWA_U.LAYAR;
               else if (konsonan === JAWA_U.NGA) out += JAWA_U.CECAK;
               else if (konsonan === JAWA_U.HA) out += JAWA_U.WIGNYAN;
@@ -1738,6 +1953,7 @@
             if (v === "a") out += JAWA_U.HA;
             else if (v === "i") out += JAWA_U.HA + JAWA_U.WULU;
             else if (v === "u") out += JAWA_U.HA + JAWA_U.SUKU;
+            else if (v === "é" || v === "è") out += JAWA_U.HA + JAWA_U.TALING;
             else if (v === "e") out += JAWA_U.HA + JAWA_U.PEPET;
             else if (v === "o") out += JAWA_U.TALING + JAWA_U.HA + JAWA_U.TARUNG;
             i += 1;
@@ -1755,7 +1971,7 @@
       }
 
       function konversiPRAJAKintaka(teks) {
-        if (!teks || !teks.trim()) return "";
+        if (!teks || !teks.trim()) return { hasil: "", hasFallback: false };
         let kerja = teks.toLowerCase().replace(/\s+/g, " ").trim();
         kerja = normalizeOpenOVowels(kerja);
 
@@ -1780,10 +1996,12 @@
           hasil = hasil.split(token).join(nilai);
         }
 
+        let hasFallback = false;
         // Fallback transliterasi fonetis untuk sisa huruf Latin & angka di luar kamus
-        hasil = hasil.replace(/[a-z0-9]+/gi, (seg) => {
+        hasil = hasil.replace(/[a-z0-9éè]+/gi, (seg) => {
           if (seg === "LORO_NUM") return "ꦭꦺꦴꦫꦺꦴ";
           if (seg === "CORO_ANIMAL") return "ꦕꦺꦴꦫꦺꦴ";
+          hasFallback = true;
           return transliterasiFonetisDasar(seg);
         });
 
@@ -1795,7 +2013,7 @@
         // Pastikan tidak ada ZWNJ (\u200C) yang memutus pasangan pada "sentolo"
         hasil = hasil.replace(/ꦱꦼꦤ꧀\u200Cꦠꦺꦴꦭꦺꦴ/g, "ꦱꦼꦤ꧀ꦠꦺꦴꦭꦺꦴ");
         hasil = hasil.replace(new RegExp(JAWA_U.PANGKON + JAWA_U.NYA, "g"), JAWA_U.PANGKON + JAWA_U.ZWJ + JAWA_U.NYA);
-        return hasil;
+        return { hasil, hasFallback };
       }
 
       /* =========================================================================
@@ -1804,9 +2022,39 @@
       const latinInput = document.getElementById("latinInput");
       const charCount = document.getElementById("charCount");
       const jawaOutput = document.getElementById("jawaOutput");
+      const statusBadge = document.getElementById("statusBadge");
+      const statusNote = document.getElementById("statusNote");
       const clearBtn = document.getElementById("clearBtn");
       const copyBtn = document.getElementById("copyBtn");
       const toastEl = document.getElementById("toast");
+
+      function updateConverterOutput() {
+        const val = latinInput.value;
+        charCount.textContent = `${val.length} karakter`;
+        if (!val.trim()) {
+          jawaOutput.textContent = "";
+          statusBadge.classList.add("hidden-view");
+          statusNote.classList.add("hidden-view");
+          statusNote.textContent = "";
+          return;
+        }
+        const { hasil, hasFallback } = konversiPRAJAKintaka(val);
+        jawaOutput.textContent = hasil;
+        statusBadge.classList.remove("hidden-view", "resmi", "fonetis");
+        if (hasFallback) {
+          statusBadge.classList.add("fonetis");
+          statusBadge.textContent = "⚠ Mode Fonetis Dasar";
+          statusNote.classList.remove("hidden-view");
+          statusNote.innerHTML =
+            'Beberapa kata/angka berada di luar kamus rujukan OPD &amp; Toponimi DIY, mohon periksa kembali kaidah aksara Jawanya. ' +
+            '<a class="kbj-link" href="https://kandangjago.com/kbj/" target="_blank" rel="noopener noreferrer">Cek rujukan di Kandang Jago (KBJ) ↗</a>';
+        } else {
+          statusBadge.classList.add("resmi");
+          statusBadge.textContent = "✓ Sesuai Kamus Resmi DIY";
+          statusNote.classList.add("hidden-view");
+          statusNote.innerHTML = "";
+        }
+      }
 
       function showToast(msg) {
         toastEl.textContent = msg;
@@ -1814,15 +2062,34 @@
         setTimeout(() => toastEl.classList.remove("show"), 2000);
       }
 
-      latinInput.addEventListener("input", () => {
-        charCount.textContent = `${latinInput.value.length} karakter`;
-        jawaOutput.textContent = konversiPRAJAKintaka(latinInput.value);
+      latinInput.addEventListener("input", updateConverterOutput);
+
+      document.querySelectorAll(".diacritic-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const ch = btn.getAttribute("data-char") || "";
+          const start = latinInput.selectionStart ?? latinInput.value.length;
+          const end = latinInput.selectionEnd ?? latinInput.value.length;
+          const before = latinInput.value.slice(0, start);
+          const after = latinInput.value.slice(end);
+          latinInput.value = before + ch + after;
+          const newPos = start + ch.length;
+          latinInput.focus();
+          latinInput.setSelectionRange(newPos, newPos);
+          updateConverterOutput();
+        });
+      });
+
+      document.querySelectorAll(".preset-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          latinInput.value = chip.getAttribute("data-preset") || "";
+          updateConverterOutput();
+          latinInput.focus();
+        });
       });
 
       clearBtn.addEventListener("click", () => {
         latinInput.value = "";
-        charCount.textContent = "0 karakter";
-        jawaOutput.textContent = "";
+        updateConverterOutput();
         latinInput.focus();
       });
 
@@ -1939,7 +2206,7 @@
               renderAdminTable();
             }
             if (latinInput.value.trim()) {
-              jawaOutput.textContent = konversiPRAJAKintaka(latinInput.value);
+              updateConverterOutput();
             }
           });
         }
@@ -1979,7 +2246,7 @@
       openAdminBtn.addEventListener("click", openAdminModal);
       appToAdminBtn.addEventListener("click", openAdminModal);
       adminToAppBtn.addEventListener("click", () => {
-        jawaOutput.textContent = konversiPRAJAKintaka(latinInput.value);
+        updateConverterOutput();
         showView("app");
       });
       closeAdminModalBtn.addEventListener("click", closeAdminModal);
