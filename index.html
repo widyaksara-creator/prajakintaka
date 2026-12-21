@@ -295,6 +295,8 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
     }
 
     button:hover {
@@ -2219,9 +2221,10 @@
         if (name === "landing") landingView.classList.remove("hidden-view");
         else if (name === "app") {
           appView.classList.remove("hidden-view");
-          latinInput.focus();
+          window.scrollTo(0, 0);
         } else if (name === "admin") {
           adminView.classList.remove("hidden-view");
+          window.scrollTo(0, 0);
           renderAdminTable();
         }
       }
