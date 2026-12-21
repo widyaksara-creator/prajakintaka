@@ -1086,17 +1086,17 @@
     <footer>PRAJA-KINTAKA • Panel Administrasi Kamus Rujukan DIY</footer>
   </div>
 
-  <!-- MODAL LOGIN ADMIN -->
+  <!-- MODAL AKSES EDITOR -->
   <div id="adminLoginModal" class="modal-backdrop hidden-view" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
     <div class="modal-box">
-      <h2 id="adminModalTitle">Masuk Admin</h2>
-      <p>Masukkan kata sandi administrator untuk mengakses dashboard sunting kamus.</p>
-      <form id="adminLoginForm">
-        <input id="adminPasswordInput" class="modal-input" type="password" placeholder="Kata sandi admin..." autocomplete="off" required />
+      <h2 id="adminModalTitle">Akses Editor Kamus</h2>
+      <p>Masukkan kode akses editor untuk mengelola daftar rujukan kamus.</p>
+      <form id="adminLoginForm" autocomplete="off">
+        <input id="adminPasswordInput" class="modal-input" type="text" placeholder="Kode akses editor..." autocomplete="off" data-lpignore="true" spellcheck="false" required />
         <div id="adminLoginError" class="modal-error" role="alert"></div>
         <div class="modal-actions">
           <button type="button" id="closeAdminModalBtn" class="btn-clear">Batal</button>
-          <button type="submit">Masuk Dashboard</button>
+          <button type="submit">Buka Editor</button>
         </div>
       </form>
     </div>
